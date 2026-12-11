@@ -63,13 +63,32 @@
     });
   }
 
-  function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
+  // صيغ الجمع العربي: 0 / 1 / 2 / 3-10 / 11+
+  function arPlural(n, forms) {
+    var v = Number(n) || 0;
+    if (v === 0) return forms[0];
+    if (v === 1) return forms[1];
+    if (v === 2) return forms[2];
+    if (v >= 3 && v <= 10) return nf.format(v) + " " + forms[3];
+    return nf.format(v) + " " + forms[4];
+  }
+  function videosText(n) { return arPlural(n, ["مفيش فيديو", "فيديو واحد", "فيديوهان", "فيديوهات", "فيديو"]); }
+  function viewsText(n) { return arPlural(n, ["مفيش مشاهدات", "مشاهدة واحدة", "مشاهدتين", "مشاهدات", "مشاهدة"]); }
+
+  function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
   function fixImg(img) {
-    img.addEventListener("error", function () {
-      if (img.dataset.fb) return;
-      img.dataset.fb = "1";
-      img.src = "https://i.ytimg.com/vi/" + img.dataset.id + "/hqdefault.jpg";
+    function downgrade(level) {
+      if (!img.dataset.id) return;
+      var next = { "1": "hqdefault", "2": "mqdefault" }[level];
+      if (!next) return;
+      img.dataset.fb = level;
+      img.src = "https://i.ytimg.com/vi/" + img.dataset.id + "/" + next + ".jpg";
+    }
+    img.addEventListener("error", function () { downgrade(String(Number(img.dataset.fb || 0) + 1)); });
+    img.addEventListener("load", function () {
+      // maxresdefault بيرجع صورة رمادية صغيرة لو الفيديو مالوش صورة كبيرة
+      if (!img.dataset.fb && img.naturalWidth && img.naturalWidth < 400) downgrade("1");
     });
   }
 
@@ -101,7 +120,7 @@
       '<span class="thumb"><span class="platform-badge">' + ICONS.yt + '</span>' +
       '<img data-id="' + v.id + '" src="' + thumb(v.id) + '" alt="' + esc(v.title) + '" loading="lazy"></span>' +
       '<div class="video-copy"><h3>' + esc(v.title) + '</h3>' +
-      '<p>' + fmtNum(v.views) + ' مشاهدة · ' + fmtAgo(v.published) + '</p>' +
+      '<p>' + viewsText(v.views) + ' · ' + fmtAgo(v.published) + '</p>' +
       '<span class="video-status">شاهد الفيديو ↗</span></div></a>';
   }
 
@@ -137,7 +156,7 @@
         '<span class="pl-ico">' + ICONS.arrow + '</span>' +
         '<span class="method-icon">' + c.icon + '</span>' +
         '<h3>' + c.name + '</h3><p>' + c.desc + '</p>' +
-        '<span class="count">' + (n ? nf.format(n) + " فيديو" : "قريبًا") + '</span>' +
+        '<span class="count">' + (n ? videosText(n) : "قريبًا") + '</span>' +
         '</button>';
     }).join("");
     box.querySelectorAll(".reveal").forEach(function (el) { observe(el); });
@@ -182,7 +201,7 @@
     paint(document.getElementById("topGrid"), state.videos.slice().sort(function (a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 6).map(function (v, i) {
       return '<a class="top-card" href="' + WATCH + v.id + '" target="_blank" rel="noopener">' +
         '<span class="t-thumb"><img data-id="' + v.id + '" src="' + thumb(v.id) + '" alt="' + esc(v.title) + '" loading="lazy"><span class="rank">' + (i + 1) + '</span></span>' +
-        '<span><h3>' + esc(v.title) + '</h3><small>' + fmtNum(v.views) + ' مشاهدة</small></span></a>';
+        '<span><h3>' + esc(v.title) + '</h3><small>' + viewsText(v.views) + '</small></span></a>';
     }).join(""));
   }
 

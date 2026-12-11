@@ -1,6 +1,6 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v1";
+const CACHE_NAME = "abqarino-ar-v2";
 
 const SHELL = [
   "./",
@@ -40,7 +40,7 @@ self.addEventListener("activate", function (event) {
 });
 
 async function cacheFirst(request) {
-  const cached = await caches.match(request, { ignoreSearch: true });
+  const cached = await caches.match(request);
   if (cached) return cached;
   try {
     const response = await fetch(request);
