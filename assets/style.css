@@ -154,7 +154,7 @@ header.site-head {
 }
 [data-theme="light"] .social-float { background: rgba(255, 255, 255, .85); }
 .social-float a {
-  width: 56px; height: 56px; border-radius: 50%;
+  width: 56px; height: 56px; border-radius: 50%; color: var(--text);
   display: grid; place-items: center;
   transition: background .18s, transform .18s;
 }
@@ -167,7 +167,7 @@ header.site-head {
 
 .hero-photo {
   position: relative; display: flex; align-items: center; justify-content: center;
-  max-width: 610px; justify-self: center;
+  max-width: 470px; justify-self: center;
 }
 .hero-tilt {
   width: 100%; border-radius: 26px; overflow: hidden;
