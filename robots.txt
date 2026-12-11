@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abqarino-cpu.github.io/abqarino-ar/sitemap.xml
