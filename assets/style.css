@@ -244,7 +244,7 @@ header.site-head {
 }
 .pillar::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--orange)); opacity: .9; }
 .pillar:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--blue) 55%, var(--line)); box-shadow: var(--shadow-glow); }
-.pillar-no { position: absolute; top: 22px; inset-inline-end: 22px; font-size: 13px; font-weight: 900; color: var(--muted); letter-spacing: 1px; }
+.pillar-no { position: absolute; top: 10px; inset-inline-end: 18px; font-size: 54px; line-height: 1; font-weight: 900; color: color-mix(in srgb, var(--blue) 16%, transparent); letter-spacing: -1px; }
 .method-icon {
   width: 54px; height: 54px; border-radius: 16px; margin-bottom: 14px;
   display: grid; place-items: center;
@@ -253,6 +253,17 @@ header.site-head {
 .method-icon svg { width: 26px; height: 26px; fill: none; stroke: #3aa0ff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .pillar h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
 .pillar p { margin: 0; color: var(--muted); font-size: 14px; }
+
+
+/* تنويع لون الأيقونات زي المرجع */
+.pillar:nth-child(2) .method-icon, .topic:nth-child(3n+2) .method-icon {
+  background: rgba(255, 122, 26, .14); border-color: rgba(255, 122, 26, .45);
+}
+.pillar:nth-child(2) .method-icon svg, .topic:nth-child(3n+2) .method-icon svg { stroke: #ff7a1a; }
+.pillar:nth-child(3) .method-icon {
+  background: rgba(13, 147, 207, .14); border-color: rgba(13, 147, 207, .45);
+}
+.pillar:nth-child(3) .method-icon svg { stroke: #0d93cf; }
 
 /* كروت المواضيع */
 .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
