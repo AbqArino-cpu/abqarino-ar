@@ -75,6 +75,27 @@
   function videosText(n) { return arPlural(n, ["مفيش فيديو", "فيديو واحد", "فيديوهان", "فيديوهات", "فيديو"]); }
   function viewsText(n) { return arPlural(n, ["مفيش مشاهدات", "مشاهدة واحدة", "مشاهدتين", "مشاهدات", "مشاهدة"]); }
 
+  // لو نفس الفيديو اترفع مرتين بنفس العنوان (مع اختلاف الإيموجي/المسافات) نعرض الأكثر مشاهدة بس
+  function titleKey(t) {
+    return String(t || "")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[\s\-–—|،,.!؟?…:؛;"'()\[\]]+/g, " ")
+      .trim();
+  }
+  function dedupe(list) {
+    var best = {};
+    var order = [];
+    list.forEach(function (v) {
+      var k = titleKey(v.title);
+      if (!k) { order.push(v); return; }
+      var prev = best[k];
+      if (!prev) { best[k] = v; order.push(k); return; }
+      if ((v.views || 0) > (prev.views || 0)) { best[k] = v; }
+    });
+    return order.map(function (x) { return typeof x === "string" ? best[x] : x; });
+  }
+
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
   function fixImg(img) {
@@ -317,7 +338,7 @@
         var ch = data.channel || {};
         ch.updatedAt = data.updated || null;
         renderChannel(ch);
-        state.videos = (data.videos || []).filter(function (v) { return v && v.id && v.title; });
+        state.videos = dedupe((data.videos || []).filter(function (v) { return v && v.id && v.title; }));
         renderTopics();
         renderChips();
         renderAll();
