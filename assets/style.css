@@ -244,9 +244,10 @@ header.site-head {
 }
 .pillar::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--orange)); opacity: .9; }
 .pillar:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--blue) 55%, var(--line)); box-shadow: var(--shadow-glow); }
-.pillar-no { position: absolute; top: 10px; inset-inline-end: 18px; font-size: 54px; line-height: 1; font-weight: 900; color: color-mix(in srgb, var(--blue) 16%, transparent); letter-spacing: -1px; }
+.pillar-no { position: absolute; top: 12px; inset-inline-start: 20px; font-size: 50px; line-height: 1; font-weight: 900; color: color-mix(in srgb, var(--blue) 22%, transparent); letter-spacing: -1px; }
+.pillar:nth-child(2) .pillar-no { color: color-mix(in srgb, var(--orange) 24%, transparent); }
 .method-icon {
-  width: 54px; height: 54px; border-radius: 16px; margin-bottom: 14px;
+  width: 54px; height: 54px; border-radius: 16px; margin-bottom: 14px; margin-inline-start: auto;
   display: grid; place-items: center;
   background: rgba(30, 143, 255, .14); border: 1px solid rgba(30, 143, 255, .45);
 }
@@ -287,7 +288,7 @@ header.site-head {
 }
 .topic:hover .pl-ico { color: var(--text); border-color: var(--blue); }
 .pl-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.topic .method-icon { margin-bottom: 12px; }
+.topic .method-icon { margin-bottom: 12px; margin-inline-start: 0; }
 .topic h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
 .topic p { margin: 0; color: var(--muted); font-size: 13.5px; }
 .topic .count { display: inline-block; margin-top: 10px; font-size: 11.5px; font-weight: 800; color: var(--orange); }
