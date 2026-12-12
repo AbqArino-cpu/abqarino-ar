@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T13:01:48+00:00",
+  "updated": "2026-12-12T13:06:50+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "LDAxz5YdFH4",
+      "title": "الواي فاي مالهاش معنى… والحكاية أغرب من كده",
+      "published": "2026-12-12T12:57:43+00:00",
+      "views": 1
+    },
     {
       "id": "9AFN9UhC16A",
       "title": "آيفون مستعمل؟ ٣ حاجات قبل ما تدفع",
