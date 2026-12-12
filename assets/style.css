@@ -503,8 +503,8 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
   .icon-btn { width: 42px; height: 42px; }
   .icon-btn svg { width: 19px; height: 19px; }
   .nav-actions .btn { height: 42px; padding: 0 14px; font-size: 13.5px; }
-  .navlinks { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
-  .navlinks a { font-size: 13.5px; padding: 8px 11px; border-radius: 11px; }
+  .navlinks { flex-wrap: nowrap; overflow-x: auto; row-gap: 0; }
+  .navlinks a { font-size: 13px; padding: 8px 10px; border-radius: 11px; }
 
   /* الهيرو */
   .hero { padding: 24px 0 36px; }
