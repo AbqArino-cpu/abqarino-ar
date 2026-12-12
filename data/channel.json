@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T21:10:36+00:00",
+  "updated": "2026-12-12T21:15:39+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,21 +7,27 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 29,
     "views": 11125,
-    "videoCount": 43,
+    "videoCount": 44,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "zL4Aj_tG2sg",
+      "title": "أول مكالمة موبايل في التاريخ كانت فشخرة | حكاية مارتن كوبر ١٩٧٣",
+      "published": "2026-12-12T21:15:24+00:00",
+      "views": 0
+    },
+    {
       "id": "FKi9TujIkz8",
       "title": "ازاي تعمل ويب سايت او مواقع من غير ما تكتب سطر كود وحد ومجاني",
       "published": "2026-12-12T18:57:58+00:00",
-      "views": 20
+      "views": 22
     },
     {
       "id": "igqpcdQkZTg",
       "title": "اعمل ويب سايت لقناتك من غير سطر كود #Shorts",
       "published": "2026-12-12T18:53:39+00:00",
-      "views": 16
+      "views": 12
     },
     {
       "id": "cVZg-ABs1t0",
@@ -39,7 +45,7 @@
       "id": "ZHX_jP6iBU8",
       "title": "أول باج في التاريخ كان عثة حقيقية | حكاية مارك ٢ في هارفارد",
       "published": "2026-12-12T15:37:19+00:00",
-      "views": 3
+      "views": 4
     },
     {
       "id": "SF59eIOO_6w",
