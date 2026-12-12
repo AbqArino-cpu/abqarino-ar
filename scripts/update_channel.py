@@ -187,6 +187,20 @@ def main():
         json.dump(data, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
 
+    # تحديث تاريخ آخر تعديل في السايت ماب عشان جوجل يعرف إن الموقع بيتحدث
+    sitemap_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sitemap.xml")
+    try:
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        with open(sitemap_path, encoding="utf-8") as handle:
+            sm = handle.read()
+        sm = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{today}</lastmod>", sm)
+        if "<lastmod>" not in sm:
+            sm = sm.replace("</loc>", f"</loc>\n    <lastmod>{today}</lastmod>", 1)
+        with open(sitemap_path, "w", encoding="utf-8") as handle:
+            handle.write(sm)
+    except Exception as exc:  # ميفشلش التحديث لو حصلت مشكلة في السايت ماب
+        print("تعذر تحديث السايت ماب:", exc)
+
     print(
         "تم التحديث:",
         len(data["videos"]),
