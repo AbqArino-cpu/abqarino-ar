@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T22:31:08+00:00",
+  "updated": "2026-12-12T22:36:10+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 29,
     "views": 11125,
-    "videoCount": 49,
+    "videoCount": 50,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "tF--Mh4rO9w",
+      "title": "مصطفى السيد: الراجل اللي حاول يقتل السرطان بالدهب",
+      "published": "2026-12-12T22:32:50+00:00",
+      "views": 0
+    },
     {
       "id": "5Abumu7SaoA",
       "title": "حكاية نوكيا: إزاي خسرت صدارة الموبايلات في ٤ سنين؟",
@@ -27,19 +33,19 @@
       "id": "pmSnX4c6ixU",
       "title": "سامسونج نوت ٧: لما البديل عمل نفس المشكلة 🔥",
       "published": "2026-12-12T21:21:01+00:00",
-      "views": 6
+      "views": 4
     },
     {
       "id": "rE-i2UQzr3c",
       "title": "إزاي نوكيا خسرت المركز الأول في ٤ سنين؟ #Shorts",
       "published": "2026-12-12T21:20:25+00:00",
-      "views": 38
+      "views": 49
     },
     {
       "id": "AlTJHVBz_r0",
       "title": "أول مكالمة موبايل في التاريخ كانت فشخرة 😳",
       "published": "2026-12-12T21:19:57+00:00",
-      "views": 10
+      "views": 9
     },
     {
       "id": "zL4Aj_tG2sg",
@@ -57,7 +63,7 @@
       "id": "igqpcdQkZTg",
       "title": "اعمل ويب سايت لقناتك من غير سطر كود #Shorts",
       "published": "2026-12-12T18:53:39+00:00",
-      "views": 12
+      "views": 18
     },
     {
       "id": "cVZg-ABs1t0",
@@ -69,7 +75,7 @@
       "id": "gwCY-DgOHlM",
       "title": "أول باج في التاريخ كان عثة حقيقية #Shorts",
       "published": "2026-12-12T15:41:51+00:00",
-      "views": 21
+      "views": 29
     },
     {
       "id": "ZHX_jP6iBU8",
