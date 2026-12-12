@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T14:37:41+00:00",
+  "updated": "2026-12-12T14:42:43+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "SF59eIOO_6w",
+      "title": "أيقونة الحفظ اللي بتضغط عليها… عمرك ما شفتها في الحقيقة",
+      "published": "2026-12-12T14:32:10+00:00",
+      "views": 1
+    },
     {
       "id": "LDAxz5YdFH4",
       "title": "الواي فاي مالهاش معنى… والحكاية أغرب من كده",
@@ -57,7 +63,7 @@
       "id": "5IYbxnlg35U",
       "title": "موبايلك بقى محرر كود كامل بـ Acode 🤯 من غير لابتوب",
       "published": "2026-12-11T00:18:17+00:00",
-      "views": 501
+      "views": 519
     },
     {
       "id": "l8DgHGNVILU",
