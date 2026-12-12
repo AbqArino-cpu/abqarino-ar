@@ -490,104 +490,91 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
   .stat span { font-size: 11.5px; }
 }
 
-/* ============ موبايل: تكبير كل حاجة (عناوين، نصوص، أرقام، كروت، أزرار) ============ */
+/* ============ موبايل: حجم متوازن على ٣٦٠-٣٩٠ بكسل ============ */
 @media (max-width: 680px) {
   html { -webkit-text-size-adjust: 100%; }
-  :root { --nav-h: 78px; }
-  .wrap { width: min(100% - 20px, var(--wrap)); }
+  :root { --nav-h: 72px; }
+  .wrap { width: min(100% - 22px, var(--wrap)); }
 
   /* الهيدر */
-  .brand { gap: 9px; }
-  .brand-mark { width: 50px; height: 50px; }
-  .brand-ar { font-size: 22px; }
-  .brand-en { font-size: 11px; letter-spacing: 2.2px; }
-  .icon-btn { width: 46px; height: 46px; }
-  .icon-btn svg { width: 21px; height: 21px; }
-  .nav-actions { gap: 8px; }
-  .nav-actions .btn { height: 46px; padding: 0 16px; font-size: 14.5px; }
-  .navlinks { gap: 6px; padding-top: 8px; }
-  .navlinks a { font-size: 14.5px; padding: 10px 14px; border-radius: 12px; }
+  .brand-mark { width: 44px; height: 44px; }
+  .brand-ar { font-size: 19px; }
+  .brand-en { font-size: 10.5px; letter-spacing: 2.4px; }
+  .icon-btn { width: 42px; height: 42px; }
+  .icon-btn svg { width: 19px; height: 19px; }
+  .nav-actions .btn { height: 42px; padding: 0 14px; font-size: 13.5px; }
+  .navlinks a { font-size: 13.5px; padding: 8px 11px; border-radius: 11px; }
 
   /* الهيرو */
-  .hero { padding: 24px 0 40px; }
-  .eyebrow { font-size: 16.5px; }
-  .hero-copy h1 { font-size: 64px; letter-spacing: -2px; }
-  .slogan { font-size: 30px; }
-  .intro { font-size: 17.5px; line-height: 1.9; }
-  .stats-label { font-size: 14.5px; margin-bottom: 12px; }
-  .stats { grid-template-columns: 1fr; gap: 10px; max-width: none; }
-  .stat { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; }
-  .stat .stat-ico { width: 40px; height: 40px; border-radius: 12px; margin: 0; order: -1; }
-  .stat .stat-ico svg { width: 21px; height: 21px; }
-  .stat b { font-size: 32px; }
-  .stat span { font-size: 14px; }
-  .hero-actions { gap: 12px; margin-top: 26px; }
-  .hero-actions .btn { width: 100%; height: 58px; font-size: 17.5px; justify-content: center; border-radius: 16px; }
-  .hero-photo { max-width: 100%; }
+  .hero { padding: 24px 0 36px; }
+  .eyebrow { font-size: 15px; }
+  .hero-copy h1 { font-size: 54px; }
+  .slogan { font-size: 26px; }
+  .intro { font-size: 16.5px; line-height: 1.85; }
+  .stats-label { font-size: 13.5px; }
+  .stats { gap: 8px; }
+  .stat { display: block; padding: 12px 11px 11px; }
+  .stat .stat-ico { width: 28px; height: 28px; border-radius: 9px; margin: 0 0 6px auto; }
+  .stat .stat-ico svg { width: 15px; height: 15px; }
+  .stat b { font-size: 22px; }
+  .stat span { font-size: 12px; }
+  .hero-actions { gap: 10px; margin-top: 22px; }
+  .hero-actions .btn { width: 100%; height: 54px; font-size: 16.5px; justify-content: center; border-radius: 15px; }
 
   /* السكاشن */
-  .section { padding: 48px 0; }
-  .section-head { margin-bottom: 28px; }
-  .section-head h2 { font-size: 35px; line-height: 1.3; }
-  .section-head p { font-size: 16.5px; line-height: 1.85; }
-  .pl-hint { font-size: 14.5px; margin-top: 20px; }
+  .section { padding: 42px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: 31px; line-height: 1.32; }
+  .section-head p { font-size: 15.5px; line-height: 1.8; }
+  .pl-hint { font-size: 13.5px; }
 
   /* الكروت */
-  .pillars, .topics, .videos, .top-grid { gap: 16px; }
-  .pillar { padding: 26px 22px 24px; border-radius: 22px; }
-  .pillar h3 { font-size: 23px; }
-  .pillar p { font-size: 16.5px; line-height: 1.9; }
-  .pillar-no { font-size: 64px; top: 14px; inset-inline-start: 22px; }
-  .method-icon { width: 60px; height: 60px; border-radius: 18px; }
-  .method-icon svg { width: 30px; height: 30px; }
-  .topic { padding: 24px 20px; border-radius: 22px; }
-  .topic h3 { font-size: 22px; }
-  .topic p { font-size: 16px; line-height: 1.85; }
-  .topic .count { font-size: 15px; margin-top: 12px; }
-  .topic .pl-ico { width: 42px; height: 42px; top: 16px; inset-inline-end: 16px; }
-  .topic .pl-ico svg { width: 18px; height: 18px; }
-  .topic .method-icon { width: 56px; height: 56px; }
+  .pillar { padding: 22px 18px 20px; border-radius: 20px; }
+  .pillar h3 { font-size: 20px; }
+  .pillar p { font-size: 15.5px; line-height: 1.85; }
+  .pillar-no { font-size: 52px; }
+  .method-icon { width: 52px; height: 52px; border-radius: 16px; }
+  .method-icon svg { width: 26px; height: 26px; }
+  .topic { padding: 22px 18px; border-radius: 20px; }
+  .topic h3 { font-size: 19.5px; }
+  .topic p { font-size: 15px; line-height: 1.8; }
+  .topic .count { font-size: 13.5px; }
+  .topic .pl-ico { width: 36px; height: 36px; }
+  .topic .pl-ico svg { width: 16px; height: 16px; }
+  .topic .method-icon { width: 48px; height: 48px; }
 
   /* الفيديوهات والمكتبة */
-  .video-head { margin-bottom: 18px; }
-  .video-head h2 { font-size: 32px; }
-  .video-head p { font-size: 15.5px; line-height: 1.8; }
-  .video-copy { padding: 16px 18px 18px; }
-  .video-copy h3 { font-size: 19px; line-height: 1.65; }
-  .video-copy p { font-size: 14.5px; }
-  .video-status { font-size: 14.5px; padding: 8px 14px; }
-  .toolbar { padding: 14px; gap: 12px; border-radius: 18px; }
-  .chips { gap: 8px; }
-  .chip { font-size: 15px; padding: 10px 16px; }
-  .sort button { font-size: 15px; padding: 10px 15px; }
-  .search { min-width: 0; width: 100%; padding: 13px 16px; }
+  .video-head h2 { font-size: 29px; }
+  .video-head p { font-size: 15px; line-height: 1.75; }
+  .video-copy { padding: 14px 16px 16px; }
+  .video-copy h3 { font-size: 17.5px; line-height: 1.6; }
+  .video-copy p { font-size: 13.5px; }
+  .video-status { font-size: 13.5px; padding: 7px 13px; }
+  .toolbar { padding: 12px; border-radius: 16px; }
+  .chips { gap: 7px; }
+  .chip { font-size: 14px; padding: 8px 14px; }
+  .sort button { font-size: 14px; padding: 8px 13px; }
+  .search { min-width: 0; width: 100%; padding: 11px 14px; }
   .search input { font-size: 16px; }
-  .search svg { width: 19px; height: 19px; }
-  .top-card { padding: 12px; border-radius: 18px; }
-  .top-card h3 { font-size: 17px; line-height: 1.6; }
-  .top-card small { font-size: 13.5px; }
-  .top-card .rank { font-size: 14px; }
+  .search svg { width: 17px; height: 17px; }
+  .top-card { padding: 11px; border-radius: 16px; }
+  .top-card h3 { font-size: 16px; line-height: 1.55; }
+  .top-card small { font-size: 12.5px; }
 
   /* الأرقام */
-  .reach-panel { padding: 30px 18px; border-radius: 22px; }
-  .reach-numbers { gap: 10px; }
-  .view-number { padding: 18px 12px; }
-  .view-number strong { font-size: 32px; }
-  .view-number span { font-size: 14px; }
+  .reach-panel { padding: 26px 16px; border-radius: 20px; }
+  .view-number { padding: 14px 10px; }
+  .view-number strong { font-size: 26px; }
+  .view-number span { font-size: 12.5px; }
 
   /* الاشتراك والفوتر */
-  .cta { padding: 46px 0 56px; }
-  .cta-logo { width: 104px; height: 104px; }
-  .cta h2 { font-size: 33px; line-height: 1.35; }
-  .cta p { font-size: 16.5px; line-height: 1.85; }
-  .cta-actions { gap: 12px; }
-  .cta-actions .btn { width: 100%; height: 58px; font-size: 17.5px; justify-content: center; border-radius: 16px; }
-  footer { padding: 30px 0; }
-  .foot { justify-content: center; text-align: center; gap: 16px; }
-  .foot-brand { font-size: 15px; }
-  .foot-brand img { width: 40px; height: 40px; }
-  .footer-social a { width: 46px; height: 46px; }
-  .footer-social svg { width: 21px; height: 21px; }
-  .updated { font-size: 13.5px; }
-  .empty { font-size: 16px; }
+  .cta { padding: 42px 0 50px; }
+  .cta h2 { font-size: 29px; line-height: 1.35; }
+  .cta p { font-size: 15.5px; line-height: 1.8; }
+  .cta-actions .btn { width: 100%; height: 54px; font-size: 16.5px; justify-content: center; border-radius: 15px; }
+  .foot { justify-content: center; text-align: center; gap: 14px; }
+  .foot-brand { font-size: 14px; }
+  .footer-social a { width: 42px; height: 42px; }
+  .footer-social svg { width: 19px; height: 19px; }
+  .updated { font-size: 12.5px; }
 }
