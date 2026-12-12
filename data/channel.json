@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T23:06:21+00:00",
+  "updated": "2026-12-12T23:11:24+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 29,
     "views": 11125,
-    "videoCount": 57,
+    "videoCount": 58,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "HtjufV0BEJ0",
+      "title": "سميرة موسى.. الحقيقة مش زي الحكاية اللي سمعتها",
+      "published": "2026-12-12T23:06:23+00:00",
+      "views": 0
+    },
     {
       "id": "Wim0NUDo-MA",
       "title": "صوّر أسرع لحظة في الكون… وخد نوبل | حكاية أحمد زويل",
@@ -63,7 +69,7 @@
       "id": "5Abumu7SaoA",
       "title": "حكاية نوكيا: إزاي خسرت صدارة الموبايلات في ٤ سنين؟",
       "published": "2026-12-12T22:00:07+00:00",
-      "views": 1
+      "views": 2
     },
     {
       "id": "BZBBDd8DURI",
@@ -81,7 +87,7 @@
       "id": "rE-i2UQzr3c",
       "title": "إزاي نوكيا خسرت المركز الأول في ٤ سنين؟ #Shorts",
       "published": "2026-12-12T21:20:25+00:00",
-      "views": 100
+      "views": 132
     },
     {
       "id": "AlTJHVBz_r0",
