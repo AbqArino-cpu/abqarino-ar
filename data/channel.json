@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T00:06:45+00:00",
+  "updated": "2026-12-13T00:11:48+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 29,
     "views": 11125,
-    "videoCount": 61,
+    "videoCount": 62,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "PEg8B-G0qBY",
+      "title": "حكاية دنشواي 1906.. خمس ضباط خرجوا يصطادوا حمام وإمبراطورية اهتزت",
+      "published": "2026-12-13T00:08:18+00:00",
+      "views": 0
+    },
     {
       "id": "knu33oghkPk",
       "title": "سميرة موسى.. الحقيقة مش زي الحكاية اللي سمعتها",
@@ -57,7 +63,7 @@
       "id": "KvdUvJxMbvk",
       "title": "مصطفى السيد: الراجل اللي حاول يقتل السرطان بالدهب",
       "published": "2026-12-12T23:00:14+00:00",
-      "views": 1
+      "views": 0
     },
     {
       "id": "2AjfwqT0Zzs",
@@ -75,19 +81,19 @@
       "id": "B75I6sgUiLc",
       "title": "مجدي يعقوب: الراجل اللي رجع مصر يبني قلب أطفالها",
       "published": "2026-12-12T22:41:00+00:00",
-      "views": 7
+      "views": 0
     },
     {
       "id": "tF--Mh4rO9w",
       "title": "مصطفى السيد: الراجل اللي حاول يقتل السرطان بالدهب",
       "published": "2026-12-12T22:32:50+00:00",
-      "views": 1
+      "views": 0
     },
     {
       "id": "5Abumu7SaoA",
       "title": "حكاية نوكيا: إزاي خسرت صدارة الموبايلات في ٤ سنين؟",
       "published": "2026-12-12T22:00:07+00:00",
-      "views": 2
+      "views": 1
     },
     {
       "id": "BZBBDd8DURI",
