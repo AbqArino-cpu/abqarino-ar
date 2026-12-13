@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T00:41:59+00:00",
+  "updated": "2026-12-13T00:47:01+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,15 +7,21 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 29,
     "views": 11125,
-    "videoCount": 64,
+    "videoCount": 65,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "4npmZNJuCdQ",
+      "title": "سيد درويش.. الراجل اللي خلّى مصر تغنّي",
+      "published": "2026-12-13T00:44:15+00:00",
+      "views": 0
+    },
+    {
       "id": "h6M4Axl70vM",
       "title": "لطفية النادي.. أول ست مصرية طارت",
       "published": "2026-12-13T00:28:53+00:00",
-      "views": 0
+      "views": 1
     },
     {
       "id": "5dk1Sc7ph0I",
@@ -69,13 +75,13 @@
       "id": "Cxy5bs3An7E",
       "title": "سامسونج نوت ٧: لما البديل عمل نفس المشكلة 🔥",
       "published": "2026-12-12T23:01:20+00:00",
-      "views": 0
+      "views": 11
     },
     {
       "id": "KvdUvJxMbvk",
       "title": "مصطفى السيد: الراجل اللي حاول يقتل السرطان بالدهب",
       "published": "2026-12-12T23:00:14+00:00",
-      "views": 0
+      "views": 2
     },
     {
       "id": "2AjfwqT0Zzs",
@@ -93,7 +99,7 @@
       "id": "B75I6sgUiLc",
       "title": "مجدي يعقوب: الراجل اللي رجع مصر يبني قلب أطفالها",
       "published": "2026-12-12T22:41:00+00:00",
-      "views": 13
+      "views": 14
     },
     {
       "id": "tF--Mh4rO9w",
