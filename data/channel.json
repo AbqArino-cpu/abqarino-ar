@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T10:10:34+00:00",
+  "updated": "2026-12-13T10:15:36+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "4wrhPHfe1fM",
+      "title": "حكايات مصرية | قناة السويس: ١٦٤ كيلومتر حُفرت بالأيدي",
+      "published": "2026-12-13T10:00:30+00:00",
+      "views": 6
+    },
     {
       "id": "PgtQJgxvDPI",
       "title": "حكايات مصرية | قناة السويس: ١٦٤ كيلومتر حُفرت بالأيدي",
@@ -75,7 +81,7 @@
       "id": "liJxQZZz_lo",
       "title": "ريا وسكينة: الورق بيقول حاجة تانية",
       "published": "2026-12-13T00:49:12+00:00",
-      "views": 39
+      "views": 79
     },
     {
       "id": "4npmZNJuCdQ",
@@ -87,7 +93,7 @@
       "id": "h6M4Axl70vM",
       "title": "لطفية النادي.. أول ست مصرية طارت",
       "published": "2026-12-13T00:28:53+00:00",
-      "views": 693
+      "views": 722
     },
     {
       "id": "5dk1Sc7ph0I",
