@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T09:55:28+00:00",
+  "updated": "2026-12-13T10:00:31+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 34,
     "views": 11512,
-    "videoCount": 74,
+    "videoCount": 76,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "PgtQJgxvDPI",
+      "title": "حكايات مصرية | قناة السويس: ١٦٤ كيلومتر حُفرت بالأيدي",
+      "published": "2026-12-13T10:00:12+00:00",
+      "views": 0
+    },
     {
       "id": "jok4IbTgrAY",
       "title": "لعنة توت عنخ آمون: البحث الطبي اللي كشف إنها كانت شائعة صحافة | حكايات مصرية",
@@ -69,19 +75,19 @@
       "id": "liJxQZZz_lo",
       "title": "ريا وسكينة: الورق بيقول حاجة تانية",
       "published": "2026-12-13T00:49:12+00:00",
-      "views": 32
+      "views": 39
     },
     {
       "id": "4npmZNJuCdQ",
       "title": "سيد درويش.. الراجل اللي خلّى مصر تغنّي",
       "published": "2026-12-13T00:44:15+00:00",
-      "views": 22
+      "views": 24
     },
     {
       "id": "h6M4Axl70vM",
       "title": "لطفية النادي.. أول ست مصرية طارت",
       "published": "2026-12-13T00:28:53+00:00",
-      "views": 681
+      "views": 693
     },
     {
       "id": "5dk1Sc7ph0I",
