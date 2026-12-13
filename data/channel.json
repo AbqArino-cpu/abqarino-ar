@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T12:01:15+00:00",
+  "updated": "2026-12-13T12:06:17+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,22 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 36,
     "views": 11512,
-    "videoCount": 78,
+    "videoCount": 80,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "EJko2ya79Fw",
+      "title": "حكاية أم كلثوم.. بنت لبست ثوب صبي، وبقت الصوت اللي وقفت له مصر",
+      "published": "2026-12-13T12:00:19+00:00",
+      "views": 1
+    },
+    {
+      "id": "G0U0iIBeeLI",
+      "title": "حكاية أم كلثوم.. بنت لبست ثوب صبي، وبقت الصوت اللي وقفت له مصر",
+      "published": "2026-12-13T12:00:17+00:00",
+      "views": 0
+    },
     {
       "id": "VolBoFvRWMs",
       "title": "أول فيلم مصري صنعته امرأة… و«بابا عريس» مش هو",
@@ -27,7 +39,7 @@
       "id": "4wrhPHfe1fM",
       "title": "حكايات مصرية | قناة السويس: ١٦٤ كيلومتر حُفرت بالأيدي",
       "published": "2026-12-13T10:00:30+00:00",
-      "views": 83
+      "views": 118
     },
     {
       "id": "PgtQJgxvDPI",
