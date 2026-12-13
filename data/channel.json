@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T01:57:42+00:00",
+  "updated": "2026-12-13T02:02:44+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 30,
     "views": 11125,
-    "videoCount": 65,
+    "videoCount": 66,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "G1buunDoIuw",
+      "title": "حكاية حسن فتحي.. اللي بنى قرية من طين وأمريكا جت تتعلم منه",
+      "published": "2026-12-13T02:00:13+00:00",
+      "views": 2
+    },
     {
       "id": "lKgQ2B7AGbY",
       "title": "صوّر أسرع لحظة في الكون… وخد نوبل | حكاية أحمد زويل",
@@ -21,7 +27,7 @@
       "id": "4npmZNJuCdQ",
       "title": "سيد درويش.. الراجل اللي خلّى مصر تغنّي",
       "published": "2026-12-13T00:44:15+00:00",
-      "views": 4
+      "views": 7
     },
     {
       "id": "5dk1Sc7ph0I",
@@ -33,7 +39,7 @@
       "id": "PEg8B-G0qBY",
       "title": "حكاية دنشواي 1906.. خمس ضباط خرجوا يصطادوا حمام وإمبراطورية اهتزت",
       "published": "2026-12-13T00:08:18+00:00",
-      "views": 0
+      "views": 3
     },
     {
       "id": "knu33oghkPk",
@@ -75,13 +81,13 @@
       "id": "Cxy5bs3An7E",
       "title": "سامسونج نوت ٧: لما البديل عمل نفس المشكلة 🔥",
       "published": "2026-12-12T23:01:20+00:00",
-      "views": 19
+      "views": 3
     },
     {
       "id": "KvdUvJxMbvk",
       "title": "مصطفى السيد: الراجل اللي حاول يقتل السرطان بالدهب",
       "published": "2026-12-12T23:00:14+00:00",
-      "views": 2
+      "views": 1
     },
     {
       "id": "2AjfwqT0Zzs",
