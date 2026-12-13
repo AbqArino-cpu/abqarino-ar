@@ -1,16 +1,22 @@
 {
-  "updated": "2026-12-13T00:47:01+00:00",
+  "updated": "2026-12-13T00:52:03+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
     "url": "https://www.youtube.com/@abqarino_ar",
     "name": "Abqarino | عبقرينو",
-    "subscribers": 29,
+    "subscribers": 30,
     "views": 11125,
-    "videoCount": 65,
+    "videoCount": 66,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "liJxQZZz_lo",
+      "title": "ريا وسكينة: الورق بيقول حاجة تانية",
+      "published": "2026-12-13T00:49:12+00:00",
+      "views": 0
+    },
     {
       "id": "4npmZNJuCdQ",
       "title": "سيد درويش.. الراجل اللي خلّى مصر تغنّي",
@@ -75,7 +81,7 @@
       "id": "Cxy5bs3An7E",
       "title": "سامسونج نوت ٧: لما البديل عمل نفس المشكلة 🔥",
       "published": "2026-12-12T23:01:20+00:00",
-      "views": 11
+      "views": 13
     },
     {
       "id": "KvdUvJxMbvk",
