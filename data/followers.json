@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T23:57:46+00:00",
+  "updated": "2026-12-14T23:58:00+00:00",
   "platforms": [
     {
       "id": "youtube",
@@ -9,7 +9,7 @@
       "label": "مشترك",
       "auto": true,
       "followers": 49,
-      "updated": "2026-12-14T23:57:46+00:00",
+      "updated": "2026-12-14T23:58:00+00:00",
       "stale": false
     },
     {
@@ -20,7 +20,7 @@
       "label": "متابع",
       "auto": true,
       "followers": 0,
-      "updated": "2026-12-14T23:57:46+00:00",
+      "updated": "2026-12-14T23:58:00+00:00",
       "stale": false
     },
     {
