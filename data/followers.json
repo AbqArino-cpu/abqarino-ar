@@ -1,0 +1,38 @@
+{
+  "updated": "2026-12-14T23:57:46+00:00",
+  "platforms": [
+    {
+      "id": "youtube",
+      "name": "يوتيوب",
+      "handle": "@abqarino_ar",
+      "url": "https://www.youtube.com/@abqarino_ar",
+      "label": "مشترك",
+      "auto": true,
+      "followers": 49,
+      "updated": "2026-12-14T23:57:46+00:00",
+      "stale": false
+    },
+    {
+      "id": "tiktok",
+      "name": "تيك توك",
+      "handle": "@abqarino_ar",
+      "url": "https://www.tiktok.com/@abqarino_ar",
+      "label": "متابع",
+      "auto": true,
+      "followers": 0,
+      "updated": "2026-12-14T23:57:46+00:00",
+      "stale": false
+    },
+    {
+      "id": "instagram",
+      "name": "إنستجرام",
+      "handle": "abqarino_ar1",
+      "url": "https://www.instagram.com/abqarino_ar1/",
+      "label": "متابع",
+      "auto": false,
+      "followers": 1,
+      "updated": "2026-12-15T00:00:00+00:00",
+      "stale": true
+    }
+  ]
+}

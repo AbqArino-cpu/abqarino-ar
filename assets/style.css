@@ -579,3 +579,40 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
   .footer-social svg { width: 19px; height: 19px; }
   .updated { font-size: 12.5px; }
 }
+
+/* ================= المتابعين على المنصات ================= */
+.followers-section { padding-top: 6px; }
+.followers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.follower {
+  position: relative; overflow: hidden; display: block; text-decoration: none;
+  padding: 20px 18px 18px; border-radius: var(--radius);
+  background: var(--card-bg); border: 1px solid var(--line);
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+.follower::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px; background: var(--pf, var(--blue)); opacity: .95; }
+.follower:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--pf, var(--blue)) 55%, var(--line)); box-shadow: var(--shadow-glow); }
+.follower-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.follower-ico {
+  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--pf, var(--blue)) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pf, var(--blue)) 45%, transparent);
+}
+.follower-ico svg { width: 22px; height: 22px; }
+.follower-handle { font-size: 13px; font-weight: 800; color: var(--muted); direction: ltr; }
+.follower b { display: block; font-size: 36px; font-weight: 900; line-height: 1.1; letter-spacing: -1px; }
+.follower small { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.follower[data-stale="1"] small::after { content: " · آخر رقم معروف"; color: color-mix(in srgb, var(--orange) 85%, var(--muted)); }
+
+@media (max-width: 900px) {
+  .followers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .followers { grid-template-columns: 1fr; gap: 12px; }
+  .follower { padding: 18px 18px 16px; }
+  .follower-top { margin-bottom: 10px; }
+  .follower b { font-size: 34px; }
+  .follower-ico { width: 46px; height: 46px; border-radius: 14px; }
+  .follower-ico svg { width: 23px; height: 23px; }
+  .follower-handle { font-size: 13.5px; }
+  .follower small { font-size: 14px; }
+}

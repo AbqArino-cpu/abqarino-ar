@@ -1,0 +1,64 @@
+name: تحديث أرقام المتابعين
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_followers.py"
+      - ".github/workflows/update-followers.yml"
+  schedule:
+    # احتياطي فقط: الحلقة تحت هي الأساس
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-followers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: حلقة التحديث كل نص ساعة
+        run: |
+          set -u
+          git config user.name "abqarino-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          END=$((SECONDS + 20400))
+
+          while [ "$SECONDS" -lt "$END" ]; do
+            python3 scripts/update_followers.py || echo "script failed, will retry"
+
+            if ! git diff --quiet -- data/followers.json; then
+              git add data/followers.json
+              git commit -q -m "تحديث أرقام المتابعين تلقائيًا" || true
+              git pull -q --rebase --autostash origin main || true
+              git push -q origin main || (sleep 20 && git pull -q --rebase --autostash origin main && git push -q origin main) || echo "push failed"
+            fi
+
+            sleep 1800
+          done
+
+      - name: تشغيل الدورة الجاية
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update-followers.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "dispatched next cycle"

@@ -1,6 +1,6 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v2";
+const CACHE_NAME = "abqarino-ar-v3";
 
 const SHELL = [
   "./",
@@ -14,7 +14,8 @@ const SHELL = [
   "icon-512.png",
   "icon-maskable-512.png",
   "apple-touch-icon.png",
-  "data/channel.json"
+  "data/channel.json",
+  "data/followers.json"
 ];
 
 function shellUrl(path) {

@@ -330,8 +330,46 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  var PF_ICONS = {
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b3b" d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.8 5.8 0 1 0 4.8 5.7V8.6a6.2 6.2 0 0 0 3.6 1.2V6.7a3.4 3.4 0 0 1-3.6-3.4V2Z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 3.5h9A4 4 0 0 1 20.5 7.5v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>'
+  };
+  var PF_COLORS = { youtube: "#ff3b3b", tiktok: "#25f4ee", instagram: "#e1306c" };
+
+  function renderFollowers(data) {
+    var box = document.getElementById("followersGrid");
+    var sec = document.getElementById("followers");
+    if (!box) return;
+    var list = (data && data.platforms) || [];
+    if (!list.length) { if (sec) sec.hidden = true; return; }
+    box.innerHTML = list.map(function (p) {
+      var color = PF_COLORS[p.id] || "var(--blue)";
+      var stale = p.auto === false || p.stale === true;
+      return '<a class="follower reveal" href="' + p.url + '" target="_blank" rel="noopener" ' +
+        'style="--pf:' + color + '" data-stale="' + (stale ? "1" : "0") + '" aria-label="' + p.name + ' ' + p.handle + '">' +
+        '<span class="follower-top"><span class="follower-ico">' + (PF_ICONS[p.id] || "") + '</span>' +
+        '<span class="follower-handle">' + p.handle + '</span></span>' +
+        '<b data-count="' + (p.followers == null ? "" : p.followers) + '">' + (p.followers == null ? "\u2014" : fmtNum(p.followers)) + '</b>' +
+        '<small>' + p.label + '</small></a>';
+    }).join("");
+    box.querySelectorAll("b[data-count]").forEach(function (el) {
+      var v = el.dataset.count;
+      if (v !== "") countTo(el, Number(v));
+    });
+    box.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
   /* ---------- التحميل ---------- */
+  function loadFollowers() {
+    fetch("data/followers.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(renderFollowers)
+      .catch(function () { var sec = document.getElementById("followers"); if (sec) sec.hidden = true; });
+  }
+
   function load() {
+    loadFollowers();
     fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
