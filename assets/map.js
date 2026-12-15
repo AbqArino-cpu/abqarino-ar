@@ -192,6 +192,7 @@
   }
 
   function render() {
+    if (tour.on) stopTour(null);
     var list = episodes.filter(matches);
     var markerCount = drawMarkers(list);
     var looseCount = drawList(list);
@@ -217,6 +218,97 @@
     } else {
       hint.textContent = "دوس على أي نقطة تشوف الحلقة. النقط البرتقاني فيها أكتر من حكاية في نفس المكان.";
     }
+  }
+
+  /* ---------- «خدني في رحلة» ---------- */
+  var tour = { on: false, i: 0, stops: [], timers: [], popup: null, btn: null, txt: null };
+
+  function clearTourTimers() {
+    tour.timers.forEach(function (t) { window.clearTimeout(t); });
+    tour.timers = [];
+  }
+
+  function tourStops() {
+    var byPlace = {}, order = [];
+    episodes.forEach(function (e) {
+      if (!e.p) return;
+      if (!byPlace[e.p.name]) {
+        byPlace[e.p.name] = { name: e.p.name, lat: e.p.lat, lng: e.p.lng, eps: [] };
+        order.push(e.p.name);
+      }
+      byPlace[e.p.name].eps.push(e);
+    });
+    var stops = order.map(function (k) { return byPlace[k]; });
+    stops.forEach(function (s) { s.eps.sort(function (a, b) { return a.n - b.n; }); });
+    stops.sort(function (a, b) { return a.eps[0].n - b.eps[0].n; });
+    var MAX = 30;
+    if (stops.length > MAX) {
+      var picked = [], step = (stops.length - 1) / (MAX - 1);
+      for (var i = 0; i < MAX; i++) {
+        var s = stops[Math.round(i * step)];
+        if (picked.indexOf(s) === -1) picked.push(s);
+      }
+      stops = picked;
+    }
+    return stops;
+  }
+
+  function setTourButton(on) {
+    if (!tour.btn) return;
+    tour.btn.classList.toggle("on", !!on);
+    tour.btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (tour.txt) tour.txt.textContent = on ? "إيقاف الرحلة" : "خدني في رحلة";
+  }
+
+  function stopTour(message) {
+    if (!tour.on) return;
+    tour.on = false;
+    clearTourTimers();
+    setTourButton(false);
+    if (map) map.closePopup();
+    if (message) document.getElementById("mapHint").textContent = message;
+  }
+
+  function tourStep() {
+    if (!tour.on) return;
+    if (tour.i >= tour.stops.length) {
+      tour.on = false;
+      clearTourTimers();
+      setTourButton(false);
+      document.getElementById("mapHint").textContent = "خلصت الرحلة — دوس على أي نقطة تشوف حكايتها.";
+      return;
+    }
+    var s = tour.stops[tour.i];
+    map.flyTo([s.lat, s.lng], 11, { duration: 0.9 });
+    tour.timers.push(window.setTimeout(function () {
+      if (!tour.on) return;
+      tour.popup.setLatLng([s.lat, s.lng]).setContent(popupHtml(s)).openOn(map);
+      document.getElementById("mapHint").textContent =
+        "رحلة: " + fmtNum(tour.i + 1) + " من " + fmtNum(tour.stops.length) + " — " + s.name;
+      tour.timers.push(window.setTimeout(function () { tour.i++; tourStep(); }, 2000));
+    }, 950));
+  }
+
+  function startTour() {
+    if (tour.on) { stopTour("وقفت الرحلة. دوس على أي نقطة تشوف حكايتها."); return; }
+    tour.stops = tourStops();
+    if (!tour.stops.length) return;
+    map.closePopup();
+    tour.on = true;
+    tour.i = 0;
+    setTourButton(true);
+    tourStep();
+  }
+
+  function initTour() {
+    tour.btn = document.getElementById("tourBtn");
+    tour.txt = document.getElementById("tourBtnTxt");
+    if (!tour.btn || !map) return;
+    tour.popup = L.popup({ maxWidth: 340, minWidth: 240, autoPanPadding: [24, 24] });
+    tour.btn.addEventListener("click", startTour);
+    map.on("dragstart", function () { stopTour("وقفت الرحلة لأنك لمست الخريطة. دوس على أي نقطة تشوف حكايتها."); });
+    map.on("click", function () { stopTour("وقفت الرحلة. دوس على أي نقطة تشوف حكايتها."); });
+    map.on("popupclose", function () { stopTour(null); });
   }
 
   function initSearch() {
@@ -267,6 +359,7 @@
     initSearch();
     initTheme();
     render();
+    initTour();
     openFromUrl();
   }
 
