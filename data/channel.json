@@ -1,16 +1,28 @@
 {
-  "updated": "2026-12-15T06:58:52+00:00",
+  "updated": "2026-12-15T08:03:57+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
     "url": "https://www.youtube.com/@abqarino_ar",
     "name": "Abqarino | عبقرينو",
     "subscribers": 49,
-    "views": 17933,
-    "videoCount": 84,
+    "views": 19627,
+    "videoCount": 86,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "VOGzt8OuQvg",
+      "title": "مقياس النيل.. عمود بيقرر سنة كاملة",
+      "published": "2026-12-15T07:30:39+00:00",
+      "views": 0
+    },
+    {
+      "id": "2cq3YU0tV3U",
+      "title": "مقياس النيل.. المسطرة الحجرية اللي بقالها ألف سنة بتقيس مصر | حكايات مصرية 201",
+      "published": "2026-12-15T07:23:19+00:00",
+      "views": 0
+    },
     {
       "id": "jRC6owQabc4",
       "title": "الست اللي حكمت مصر.. ولبست لحية | حكايات مصرية",
@@ -21,7 +33,7 @@
       "id": "CsXDCXJu8IU",
       "title": "يوسف شاهين.. من إسكندرية لأشهر مخرج عربي",
       "published": "2026-12-14T16:00:14+00:00",
-      "views": 129
+      "views": 134
     },
     {
       "id": "KZNtTFGS8jw",
