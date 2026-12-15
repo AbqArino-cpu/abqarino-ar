@@ -184,7 +184,7 @@
       var link = e.y
         ? '<a href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">شوف الحلقة</a>'
         : '<span class="soon">قريبًا</span>';
-      return '<article class="map-item"><span class="num">' + fmtNum(e.n) + "</span>" +
+      return '<article class="map-item"><span class="num">' + (e.n ? fmtNum(e.n) : "جديد") + "</span>" +
         '<div class="body"><b>' + esc(e.t) + "</b>" +
         '<div class="meta"><span class="tag">' + esc(e.topic) + "</span>" + link + "</div></div></article>";
     }).join("");
@@ -352,6 +352,35 @@
     }
   }
 
+  // أي حلقة جديدة على القناة (عنوانها فيه «حكايات مصرية») ومش موجودة في بيانات الخريطة،
+  // بتظهر تلقائي في «حكايات من غير مكان على الخريطة» لحد ما يتحدد مكانها.
+  function loadNewStories() {
+    return Promise.all([
+      fetch("data/channel.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("data/stories.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (res) {
+      var ch = res[0], st = res[1];
+      if (!ch || !ch.videos) return;
+      var known = {};
+      (st && st.ids ? st.ids : []).forEach(function (id) { known[id] = 1; });
+      episodes.forEach(function (e) { if (e.y) known[e.y] = 1; });
+      var added = 0;
+      ch.videos.forEach(function (v) {
+        if (!v || !v.id || !v.title) return;
+        if (known[v.id]) return;
+        if (String(v.title).indexOf("حكايات مصرية") === -1) return;
+        episodes.push({ n: null, t: v.title, topic: "حكايات مصرية", batch: "new", y: v.id });
+        known[v.id] = 1;
+        added++;
+      });
+      if (added) {
+        var total = document.getElementById("epTotal");
+        if (total) total.textContent = fmtNum(episodes.length);
+        render();
+      }
+    });
+  }
+
   function boot(data) {
     episodes = (data.episodes || []).slice();
     buildChips();
@@ -361,6 +390,7 @@
     render();
     initTour();
     openFromUrl();
+    loadNewStories();
   }
 
   function fail() {
