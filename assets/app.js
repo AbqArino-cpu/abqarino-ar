@@ -96,20 +96,28 @@
     return order.map(function (x) { return typeof x === "string" ? best[x] : x; });
   }
 
-  function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
+  // كروت الفيديوهات: hqdefault أخف بكتير من maxresdefault (٢٠–٧٠ كيلو بدل ٣٨٠) وباينة كويس في مقاس الكارت
+  function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
+  // الكارت الكبير (حكاية النهارده) بجودة أعلى
+  function thumbHQ(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
   function fixImg(img) {
-    function downgrade(level) {
+    function use(level) {
       if (!img.dataset.id) return;
-      var next = { "1": "hqdefault", "2": "mqdefault" }[level];
-      if (!next) return;
       img.dataset.fb = level;
-      img.src = "https://i.ytimg.com/vi/" + img.dataset.id + "/" + next + ".jpg";
+      img.src = "https://i.ytimg.com/vi/" + img.dataset.id + "/" +
+        (level === "hq" ? "hqdefault" : level === "mq" ? "mqdefault" : "default") + ".jpg";
     }
-    img.addEventListener("error", function () { downgrade(String(Number(img.dataset.fb || 0) + 1)); });
+    img.addEventListener("error", function () {
+      var fb = img.dataset.fb;
+      if (!fb) { use(img.dataset.hq ? "hq" : "mq"); return; }
+      if (fb === "hq") { use("mq"); return; }
+      if (fb === "mq") use("sd");
+    });
     img.addEventListener("load", function () {
-      // maxresdefault بيرجع صورة رمادية صغيرة لو الفيديو مالوش صورة كبيرة
-      if (!img.dataset.fb && img.naturalWidth && img.naturalWidth < 400) downgrade("1");
+      img.classList.add("is-loaded");
+      // يوتيوب بيرجع صورة رمادية صغيرة لو الفيديو مالوش صورة بالمقاس المطلوب
+      if (!img.dataset.fb && img.naturalWidth && img.naturalWidth < 400) use(img.dataset.hq ? "hq" : "mq");
     });
   }
 
@@ -143,6 +151,52 @@
       '<div class="video-copy"><h3>' + esc(v.title) + '</h3>' +
       '<p>' + viewsText(v.views) + ' · ' + fmtAgo(v.published) + '</p>' +
       '<span class="video-status">شاهد الفيديو ↗</span></div></a>';
+  }
+
+  /* ---------- حكاية النهارده ---------- */
+  // تاريخ القاهرة بشكل YYYY-MM-DD عشان الحكاية تفضل ثابتة طول اليوم
+  function cairoToday() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    }
+  }
+
+  function dayNumber(key) {
+    var p = String(key).split("-");
+    return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+  }
+
+  function renderDaily() {
+    var box = document.getElementById("dailyCard");
+    var sec = document.getElementById("daily");
+    if (!box || !sec) return;
+    // الأقدم أول عشان الترتيب يفضل ثابت مع الوقت
+    var list = state.videos.slice().sort(function (a, b) { return new Date(a.published || 0) - new Date(b.published || 0); });
+    if (!list.length) return;
+    var idx = ((dayNumber(cairoToday()) % list.length) + list.length) % list.length;
+    var v = list[idx];
+    if (box.dataset.vid === v.id) return;
+    box.dataset.vid = v.id;
+    box.innerHTML =
+      '<div class="daily-thumb">' +
+        '<img data-id="' + v.id + '" data-hq="1" src="' + thumbHQ(v.id) + '" alt="' + esc(v.title) + '" width="1280" height="720" fetchpriority="high">' +
+        '<span class="daily-badge">حكاية النهارده</span>' +
+      '</div>' +
+      '<div class="daily-copy">' +
+        '<p class="eyebrow">حكاية النهارده</p>' +
+        '<h2>' + esc(v.title) + '</h2>' +
+        '<p class="daily-meta">' + viewsText(v.views) + ' \u00b7 ' + fmtAgo(v.published) + '</p>' +
+        '<div class="daily-actions">' +
+          '<a class="btn btn-primary" href="' + WATCH + v.id + '" target="_blank" rel="noopener">اتفرج على الحكاية \u2197</a>' +
+          '<a class="btn btn-ghost btn-sm" href="#videos">شوف كل الحكايات</a>' +
+        '</div>' +
+        '<p class="daily-note">حكاية واحدة كل يوم، وبتتغير مع نص الليل — نفس الحكاية طول اليوم.</p>' +
+      '</div>';
+    sec.hidden = false;
+    box.querySelectorAll("img").forEach(fixImg);
   }
 
   function renderChannel(ch) {
@@ -425,6 +479,7 @@
         renderTopics();
         renderChips();
         renderAll();
+        renderDaily();
       })
       .catch(function () {
         var grid = document.getElementById("grid");
