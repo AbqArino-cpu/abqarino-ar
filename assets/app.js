@@ -5,6 +5,7 @@
   var DATA_URL = "data/channel.json";
   var WATCH = "https://www.youtube.com/watch?v=";
   var state = { videos: [], cat: "all", q: "", sort: "new" };
+  var STORY_IDS = [];
 
   var ICONS = {
     yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
@@ -169,12 +170,27 @@
     return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
   }
 
+  // الحكايات: فيديو من سلسلة «حكايات مصرية» (لينك من data/stories.json أو عنوانه فيه اسم السلسلة)
+  function isStory(v) {
+    if (!v) return false;
+    if (STORY_IDS.indexOf(v.id) !== -1) return true;
+    return (v.title || "").indexOf("حكايات مصرية") !== -1;
+  }
+
+  function loadStories() {
+    return fetch("data/stories.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.ids) STORY_IDS = d.ids; })
+      .catch(function () {});
+  }
+
   function renderDaily() {
     var box = document.getElementById("dailyCard");
     var sec = document.getElementById("daily");
     if (!box || !sec) return;
-    // الأقدم أول عشان الترتيب يفضل ثابت مع الوقت
-    var list = state.videos.slice().sort(function (a, b) { return new Date(a.published || 0) - new Date(b.published || 0); });
+    // الأقدم أول عشان الترتيب يفضل ثابت مع الوقت — ومن الحكايات بس
+    var list = state.videos.filter(isStory).sort(function (a, b) { return new Date(a.published || 0) - new Date(b.published || 0); });
+    if (!list.length) list = state.videos.slice().sort(function (a, b) { return new Date(a.published || 0) - new Date(b.published || 0); });
     if (!list.length) return;
     var idx = ((dayNumber(cairoToday()) % list.length) + list.length) % list.length;
     var v = list[idx];
@@ -468,6 +484,7 @@
 
   function load() {
     loadFollowers();
+    loadStories();
     fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {

@@ -1,6 +1,6 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v9";
+const CACHE_NAME = "abqarino-ar-v10";
 
 const SHELL = [
   "./",
@@ -15,6 +15,7 @@ const SHELL = [
   "icon-maskable-512.png",
   "apple-touch-icon.png",
   "data/channel.json",
+  "data/stories.json",
   "map.html",
   "assets/map.css",
   "assets/map.js",
