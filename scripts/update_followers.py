@@ -37,22 +37,6 @@ PLATFORMS = [
         "label": "متابع",
         "auto": True,
     },
-    {
-        "id": "facebook-profile",
-        "name": "فيسبوك",
-        "handle": "Abqa Rino",
-        "url": "https://www.facebook.com/profile.php?id=61597409701535",
-        "label": "متابع",
-        "auto": False,
-    },
-    {
-        "id": "facebook-page",
-        "name": "فيسبوك",
-        "handle": "حكايات مصرية - عبقرينو",
-        "url": "https://www.facebook.com/profile.php?id=61597788980684",
-        "label": "متابع",
-        "auto": False,
-    },
 ]
 
 
