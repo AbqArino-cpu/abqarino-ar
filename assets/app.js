@@ -345,7 +345,7 @@
     if (!list.length) { if (sec) sec.hidden = true; return; }
     box.innerHTML = list.map(function (p) {
       var color = PF_COLORS[p.id] || "var(--blue)";
-      var stale = p.auto === false || p.stale === true;
+      var stale = (p.auto === false || p.stale === true) && p.followers != null;
       return '<a class="follower reveal" href="' + p.url + '" target="_blank" rel="noopener" ' +
         'data-pf-id="' + p.id + '" style="--pf:' + color + '" data-stale="' + (stale ? "1" : "0") + '" aria-label="' + p.name + ' ' + p.handle + '">' +
         '<span class="follower-top"><span class="follower-ico">' + (PF_ICONS[p.id] || "") + '</span>' +
