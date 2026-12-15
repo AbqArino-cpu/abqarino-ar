@@ -186,14 +186,13 @@
         '<span class="daily-badge">حكاية النهارده</span>' +
       '</div>' +
       '<div class="daily-copy">' +
-        '<p class="eyebrow">حكاية النهارده</p>' +
         '<h2>' + esc(v.title) + '</h2>' +
         '<p class="daily-meta">' + viewsText(v.views) + ' \u00b7 ' + fmtAgo(v.published) + '</p>' +
         '<div class="daily-actions">' +
-          '<a class="btn btn-primary" href="' + WATCH + v.id + '" target="_blank" rel="noopener">اتفرج على الحكاية \u2197</a>' +
-          '<a class="btn btn-ghost btn-sm" href="#videos">شوف كل الحكايات</a>' +
+          '<a class="btn btn-primary" href="' + WATCH + v.id + '" target="_blank" rel="noopener">اتفرج على الحلقة \u2197</a>' +
+          '<a class="btn btn-ghost btn-sm" href="#library">كل فيديوهات القناة</a>' +
         '</div>' +
-        '<p class="daily-note">حكاية واحدة كل يوم، وبتتغير مع نص الليل — نفس الحكاية طول اليوم.</p>' +
+        '<p class="daily-note">حكاية واحدة كل يوم من القناة — بتتغير مع نص الليل وبتفضل هي هي طول اليوم.</p>' +
       '</div>';
     sec.hidden = false;
     box.querySelectorAll("img").forEach(fixImg);
