@@ -490,7 +490,11 @@
 
   function load() {
     loadFollowers();
-    loadStories();
+    // بنستنى قايمة الحكايات تخلص الأول عشان عدّ المواضيع يطلع صح
+    loadStories().then(loadChannelData, loadChannelData);
+  }
+
+  function loadChannelData() {
     fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
