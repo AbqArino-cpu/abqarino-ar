@@ -333,8 +333,9 @@
   var PF_ICONS = {
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b3b" d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.8 5.8 0 1 0 4.8 5.7V8.6a6.2 6.2 0 0 0 3.6 1.2V6.7a3.4 3.4 0 0 1-3.6-3.4V2Z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>',
   };
-  var PF_COLORS = { youtube: "#ff3b3b", tiktok: "#25f4ee" };
+  var PF_COLORS = { youtube: "#ff3b3b", tiktok: "#25f4ee", facebook: "#1877f2" };
 
   function renderFollowers(data) {
     var box = document.getElementById("followersGrid");

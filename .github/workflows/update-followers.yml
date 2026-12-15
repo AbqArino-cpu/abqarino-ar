@@ -44,6 +44,8 @@ jobs:
           echo "done"
 
       - name: حلقة التحديث كل ٥ دقايق
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
           set -u
           git config user.name "abqarino-site-bot"

@@ -582,7 +582,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
 
 /* ================= المتابعين على المنصات ================= */
 .followers-section { padding-top: 6px; }
-.followers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin-inline: auto; }
+.followers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; max-width: 1000px; margin-inline: auto; }
 .follower {
   position: relative; overflow: hidden; display: block; text-decoration: none;
   padding: 20px 18px 18px; border-radius: var(--radius);
@@ -603,9 +603,6 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
 .follower small { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .follower[data-stale="1"] small::after { content: " · آخر رقم معروف"; color: color-mix(in srgb, var(--orange) 85%, var(--muted)); }
 
-@media (max-width: 900px) {
-  .followers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 680px) {
   .followers { grid-template-columns: 1fr; gap: 12px; }
   .follower { padding: 18px 18px 16px; }

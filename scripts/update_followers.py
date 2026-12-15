@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(BASE_DIR, "data", "followers.json")
+FB_PAGE_ID = "61597788980684"
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -34,6 +35,14 @@ PLATFORMS = [
         "name": "تيك توك",
         "handle": "@abqarino_ar",
         "url": "https://www.tiktok.com/@abqarino_ar",
+        "label": "متابع",
+        "auto": True,
+    },
+    {
+        "id": "facebook",
+        "name": "فيسبوك",
+        "handle": "حكايات مصرية عبقرينو",
+        "url": "https://www.facebook.com/profile.php?id=61597788980684",
         "label": "متابع",
         "auto": True,
     },
@@ -90,9 +99,33 @@ def tiktok_followers(handle):
     return int(match.group(1))
 
 
+def facebook_followers(_handle):
+    """عدد متابعين صفحة فيسبوك من Graph API. التوكن بييجي من GitHub Secret بس."""
+    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
+    if not token:
+        print("facebook: مفيش توكن (FB_PAGE_TOKEN) فمش هنقرأ الرقم")
+        return None
+    url = (
+        "https://graph.facebook.com/v21.0/%s?fields=followers_count&access_token=%s"
+        % (FB_PAGE_ID, token)
+    )
+    try:
+        payload = json.loads(fetch(url, headers={"Accept": "application/json"}))
+    except Exception as exc:  # بنطبع نوع الخطأ بس عشان التوكن ميتطبعش
+        print("facebook: تعذر القراءة (%s)" % type(exc).__name__)
+        return None
+    value = payload.get("followers_count")
+    if isinstance(value, int):
+        return value
+    if isinstance(value, dict) and isinstance(value.get("data"), list):
+        return None
+    return None
+
+
 COLLECTORS = {
     "youtube": youtube_followers,
     "tiktok": tiktok_followers,
+    "facebook": facebook_followers,
 }
 
 

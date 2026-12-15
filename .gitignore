@@ -1,0 +1,16 @@
+# أسرار ومفاتيح ممنوع تتسجل في الريبو
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+secrets.json
+
+# ملفات النظام والمحرر
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
