@@ -116,18 +116,29 @@
     }) : L.layerGroup()).addTo(map);
   }
 
+  function thumbHtml(e) {
+    if (e.th) {
+      return '<span class="map-ep-thumb"><img src="' + e.th + '" alt="" loading="lazy" width="84" height="48"></span>';
+    }
+    if (e.y) {
+      return '<span class="map-ep-thumb"><img src="' + YT_THUMB + e.y + '/mqdefault.jpg" alt="" loading="lazy" width="84" height="48"></span>';
+    }
+    return '<span class="map-ep-thumb soon"><i>' + fmtNum(e.n) + "</i></span>";
+  }
+
+  function epRow(e) {
+    var head = '<span class="map-ep-head"><b>الحلقة ' + fmtNum(e.n) + "</b>" +
+      (e.y ? "" : '<em class="soon-tag">قريبًا</em>') + "</span>";
+    var inner = thumbHtml(e) + '<span class="map-ep-txt">' + head + "<small>" + esc(e.t) + "</small></span>";
+    if (e.y) {
+      return '<a class="map-ep" href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">' + inner + "</a>";
+    }
+    return '<div class="map-ep">' + inner + "</div>";
+  }
+
   function popupHtml(place) {
-    var rows = place.eps.map(function (e) {
-      var head = "الحلقة " + fmtNum(e.n);
-      if (e.y) {
-        return '<a class="map-ep" href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">' +
-          '<span class="map-ep-thumb" style="background-image:url(' + YT_THUMB + e.y + '/mqdefault.jpg)"></span>' +
-          '<span class="map-ep-txt"><b>' + head + '</b><small>' + esc(e.t) + "</small></span></a>";
-      }
-      return '<div class="map-ep"><span class="map-ep-thumb soon"><i>' + fmtNum(e.n) + "</i></span>" +
-        '<span class="map-ep-txt"><b>' + head + "</b><small>" + esc(e.t) + '</small><em class="soon-tag">قريبًا</em></span></div>';
-    }).join("");
-    return '<div class="map-card"><p class="map-card-place">' + esc(place.name) + '</p><div class="map-card-eps">' + rows + '</div></div>';
+    return '<div class="map-card"><p class="map-card-place">' + esc(place.name) + '</p>' +
+      '<div class="map-card-eps">' + place.eps.map(epRow).join("") + "</div></div>";
   }
 
   function drawMarkers(list) {

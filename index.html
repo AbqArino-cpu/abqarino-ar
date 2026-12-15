@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=16">
 <script>
   try {
     var q = new URLSearchParams(location.search).get("theme");
@@ -247,7 +247,13 @@
           <h2>مختارات من المحتوى</h2>
           <p>آخر الفيديوهات اللي نزلت على القناة، بتتحدّث لوحدها أول ما ينزل فيديو جديد.</p>
         </div>
-        <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@abqarino_ar/videos" target="_blank" rel="noopener">كل الفيديوهات على يوتيوب ↗</a>
+        <div class="video-head-actions">
+          <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@abqarino_ar/videos" target="_blank" rel="noopener">كل الفيديوهات على يوتيوب ↗</a>
+          <a class="btn btn-ghost btn-sm btn-map" href="map.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.2 9 2.1 3.6 4a1 1 0 0 0-.6.9v15a1 1 0 0 0 1.4.9L9 19l6 2.1 5.4-1.9a1 1 0 0 0 .6-.9v-15a1 1 0 0 0-1.4-.9L15 4.2Zm-5 1.3 4 1.4v10.9l-4-1.4V5.5Z"/></svg>
+            شوف حكايات مصر على الخريطة
+          </a>
+        </div>
       </div>
       <div class="videos" id="featuredGrid"></div>
       <p class="pl-hint">كل كارت بيفتح الفيديو على يوتيوب في تاب جديد</p>
