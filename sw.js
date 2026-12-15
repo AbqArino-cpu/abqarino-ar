@@ -1,6 +1,6 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v4";
+const CACHE_NAME = "abqarino-ar-v5";
 
 const SHELL = [
   "./",

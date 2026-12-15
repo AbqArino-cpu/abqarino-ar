@@ -364,7 +364,7 @@
       var readAt = (p.auto === false || p.stale === true) && p.followers != null ? fmtReadAt(p.updated) : "";
       var note = p.label + (readAt ? " \u00b7 \u0622\u062e\u0631 \u0642\u0631\u0627\u0621\u0629 " + readAt : "");
       return '<a class="follower reveal" href="' + p.url + '" target="_blank" rel="noopener" ' +
-        'data-pf-id="' + p.id + '" style="--pf:' + color + '" data-stale="' + (stale ? "1" : "0") + '" aria-label="' + p.name + ' ' + p.handle + '">' +
+        'data-pf-id="' + p.id + '" style="--pf:' + color + '" aria-label="' + p.name + ' ' + p.handle + '">' +
         '<span class="follower-top"><span class="follower-ico">' + (PF_ICONS[p.id] || "") + '</span>' +
         '<span class="follower-handle">' + p.handle + '</span></span>' +
         '<b data-count="' + (p.followers == null ? "" : p.followers) + '">' + (p.followers == null ? "\u2014" : fmtNum(p.followers)) + '</b>' +
