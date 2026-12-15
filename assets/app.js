@@ -333,9 +333,8 @@
   var PF_ICONS = {
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b3b" d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.8 5.8 0 1 0 4.8 5.7V8.6a6.2 6.2 0 0 0 3.6 1.2V6.7a3.4 3.4 0 0 1-3.6-3.4V2Z"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 3.5h9A4 4 0 0 1 20.5 7.5v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>'
   };
-  var PF_COLORS = { youtube: "#ff3b3b", tiktok: "#25f4ee", instagram: "#e1306c" };
+  var PF_COLORS = { youtube: "#ff3b3b", tiktok: "#25f4ee" };
 
   function renderFollowers(data) {
     var box = document.getElementById("followersGrid");

@@ -582,7 +582,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
 
 /* ================= المتابعين على المنصات ================= */
 .followers-section { padding-top: 6px; }
-.followers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.followers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin-inline: auto; }
 .follower {
   position: relative; overflow: hidden; display: block; text-decoration: none;
   padding: 20px 18px 18px; border-radius: var(--radius);

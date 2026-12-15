@@ -37,14 +37,6 @@ PLATFORMS = [
         "label": "متابع",
         "auto": True,
     },
-    {
-        "id": "instagram",
-        "name": "إنستجرام",
-        "handle": "abqarino_ar1",
-        "url": "https://www.instagram.com/abqarino_ar1/",
-        "label": "متابع",
-        "auto": False,
-    },
 ]
 
 
@@ -98,15 +90,9 @@ def tiktok_followers(handle):
     return int(match.group(1))
 
 
-def instagram_followers(handle):
-    """إنستجرام بيحجب الأرقام عن السيرفرات (بيرجّع صفحة تسجيل دخول)."""
-    return None
-
-
 COLLECTORS = {
     "youtube": youtube_followers,
     "tiktok": tiktok_followers,
-    "instagram": instagram_followers,
 }
 
 
