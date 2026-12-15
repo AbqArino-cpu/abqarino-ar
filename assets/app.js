@@ -6,6 +6,7 @@
   var WATCH = "https://www.youtube.com/watch?v=";
   var state = { videos: [], cat: "all", q: "", sort: "new" };
   var STORY_IDS = [];
+  var SCHEDULED_IDS = [];
 
   var ICONS = {
     yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
@@ -181,6 +182,14 @@
     if (!v) return false;
     if (STORY_IDS.indexOf(v.id) !== -1) return true;
     return (v.title || "").indexOf("حكايات مصرية") !== -1;
+  }
+
+  // الحلقات المجدولة (لسه مش منشورة) مش بنعرضها في المكتبة
+  function loadScheduled() {
+    return fetch("data/scheduled.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.ids) SCHEDULED_IDS = d.ids; })
+      .catch(function () {});
   }
 
   function loadStories() {
@@ -491,7 +500,7 @@
   function load() {
     loadFollowers();
     // بنستنى قايمة الحكايات تخلص الأول عشان عدّ المواضيع يطلع صح
-    loadStories().then(loadChannelData, loadChannelData);
+    loadStories().then(loadScheduled).then(loadChannelData).catch(loadChannelData);
   }
 
   function loadChannelData() {
@@ -501,7 +510,9 @@
         var ch = data.channel || {};
         ch.updatedAt = data.updated || null;
         renderChannel(ch);
-        state.videos = dedupe((data.videos || []).filter(function (v) { return v && v.id && v.title; }));
+        state.videos = dedupe((data.videos || []).filter(function (v) {
+          return v && v.id && v.title && SCHEDULED_IDS.indexOf(v.id) === -1;
+        }));
         renderTopics();
         renderChips();
         renderAll();
