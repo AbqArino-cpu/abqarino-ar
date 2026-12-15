@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T16:12:43+00:00",
+  "updated": "2026-12-15T16:17:46+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "Z6vid1wE2TQ",
+      "title": "عادل إمام.. من مسرح الجامعة لكل بيت مصري",
+      "published": "2026-12-15T16:00:24+00:00",
+      "views": 3
+    },
     {
       "id": "VOGzt8OuQvg",
       "title": "مقياس النيل.. عمود بيقرر سنة كاملة",
