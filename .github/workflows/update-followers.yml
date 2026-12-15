@@ -8,7 +8,7 @@ on:
       - ".github/workflows/update-followers.yml"
   schedule:
     # احتياطي فقط: الحلقة تحت هي الأساس
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -47,7 +47,7 @@ jobs:
               git push -q origin main || (sleep 20 && git pull -q --rebase --autostash origin main && git push -q origin main) || echo "push failed"
             fi
 
-            sleep 1800
+            sleep 300
           done
 
       - name: تشغيل الدورة الجاية

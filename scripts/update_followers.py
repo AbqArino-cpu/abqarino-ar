@@ -148,7 +148,7 @@ def main():
             print("%s: %s" % (spec["id"], value))
         platforms.append(entry)
 
-    payload = {"updated": now, "platforms": platforms}
+    payload = {"updated": now, "last_check": now, "platforms": platforms}
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, ensure_ascii=False, indent=2)

@@ -347,7 +347,7 @@
       var color = PF_COLORS[p.id] || "var(--blue)";
       var stale = p.auto === false || p.stale === true;
       return '<a class="follower reveal" href="' + p.url + '" target="_blank" rel="noopener" ' +
-        'style="--pf:' + color + '" data-stale="' + (stale ? "1" : "0") + '" aria-label="' + p.name + ' ' + p.handle + '">' +
+        'data-pf-id="' + p.id + '" style="--pf:' + color + '" data-stale="' + (stale ? "1" : "0") + '" aria-label="' + p.name + ' ' + p.handle + '">' +
         '<span class="follower-top"><span class="follower-ico">' + (PF_ICONS[p.id] || "") + '</span>' +
         '<span class="follower-handle">' + p.handle + '</span></span>' +
         '<b data-count="' + (p.followers == null ? "" : p.followers) + '">' + (p.followers == null ? "\u2014" : fmtNum(p.followers)) + '</b>' +
@@ -359,6 +359,34 @@
     });
     box.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
+
+
+  // تحديث الأرقام كل دقيقة من غير ما الصفحة تتعمل reload
+  function refreshFollowers() {
+    fetch("data/followers.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var box = document.getElementById("followersGrid");
+        if (!box || !box.children.length) { renderFollowers(data); return; }
+        (data.platforms || []).forEach(function (p) {
+          var card = box.querySelector('[data-pf-id="' + p.id + '"]');
+          if (!card) return;
+          var num = card.querySelector("b[data-count]");
+          var next = p.followers == null ? "" : String(p.followers);
+          if (num && num.dataset.count !== next) {
+            num.dataset.count = next;
+            num.textContent = p.followers == null ? "\u2014" : fmtNum(p.followers);
+          }
+          card.dataset.stale = (p.auto === false || p.stale === true) ? "1" : "0";
+        });
+      })
+      .catch(function () {});
+  }
+  setInterval(refreshFollowers, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refreshFollowers();
+  });
 
   /* ---------- التحميل ---------- */
   function loadFollowers() {

@@ -1,6 +1,6 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v3";
+const CACHE_NAME = "abqarino-ar-v4";
 
 const SHELL = [
   "./",
@@ -90,6 +90,10 @@ self.addEventListener("fetch", function (event) {
   }
   if (url.pathname.endsWith("/data/channel.json")) {
     event.respondWith(networkFirst(request, "data/channel.json"));
+    return;
+  }
+  if (url.pathname.endsWith("/data/followers.json")) {
+    event.respondWith(networkFirst(request, "data/followers.json"));
     return;
   }
   event.respondWith(cacheFirst(request));
