@@ -25,6 +25,10 @@
       icon: '<svg viewBox="0 0 24 24"><path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>' },
     { id: "net", name: "إنترنت و VPN", desc: "السرعة، الباقات، والخصوصية على الشبكة.", keys: ["vpn", "بروكسي", "انترنت", "إنترنت", "واي فاي", "wifi", "باقة", "شبكة", "راوتر"],
       icon: '<svg viewBox="0 0 24 24"><path d="M3.5 9a13 13 0 0 1 17 0"/><path d="M6.5 12.5a9 9 0 0 1 11 0"/><path d="M9.5 16a5 5 0 0 1 5 0"/><circle cx="12" cy="19.5" r="1"/></svg>' },
+    { id: "stories", name: "حكايات مصرية", desc: "حكايات من كل محافظة: معالم، وناس، وأحداث غيّرت مصر.", keys: [],
+      icon: '<svg viewBox="0 0 24 24"><path d="M12 3.5 2.6 20.5h18.8L12 3.5Z"/><path d="M12 9.2l4.9 9.1H7.1L12 9.2Z"/></svg>' },
+    { id: "techstories", name: "حكايات التكنولوجيا", desc: "حكايات ورا الأجهزة والتطبيقات: من أول فيروس لأول مكالمة موبايل.", keys: ["حكايات التكنولوجيا", "حكاية نوكيا", "حكاية مارتن", "حكاية مارك", "أول فيروس كمبيوتر", "سامسونج نوت", "أول مكالمة موبايل", "أول باج في التاريخ", "أيقونة الحفظ", "الواي فاي مالهاش معنى"],
+      icon: '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>' },
   ];
 
   var nf = new Intl.NumberFormat("ar-EG");
@@ -124,9 +128,11 @@
 
   function catsOf(v) {
     var t = (v.title || "").toLowerCase();
-    return CATS.filter(function (c) {
+    var out = CATS.filter(function (c) {
       return c.keys.some(function (k) { return t.indexOf(k) !== -1; });
     }).map(function (c) { return c.id; });
+    if (isStory(v) && out.indexOf("stories") === -1) out.push("stories");
+    return out;
   }
 
   function countTo(el, value) {
