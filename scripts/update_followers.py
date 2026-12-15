@@ -14,7 +14,6 @@ from datetime import datetime, timezone
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(BASE_DIR, "data", "followers.json")
-FB_PAGE_ID = "61597788980684"
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -39,12 +38,20 @@ PLATFORMS = [
         "auto": True,
     },
     {
-        "id": "facebook",
+        "id": "facebook-profile",
         "name": "فيسبوك",
-        "handle": "حكايات مصرية عبقرينو",
+        "handle": "Abqa Rino",
+        "url": "https://www.facebook.com/profile.php?id=61597409701535",
+        "label": "متابع",
+        "auto": False,
+    },
+    {
+        "id": "facebook-page",
+        "name": "فيسبوك",
+        "handle": "حكايات مصرية - عبقرينو",
         "url": "https://www.facebook.com/profile.php?id=61597788980684",
         "label": "متابع",
-        "auto": True,
+        "auto": False,
     },
 ]
 
@@ -99,33 +106,9 @@ def tiktok_followers(handle):
     return int(match.group(1))
 
 
-def facebook_followers(_handle):
-    """عدد متابعين صفحة فيسبوك من Graph API. التوكن بييجي من GitHub Secret بس."""
-    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
-    if not token:
-        print("facebook: مفيش توكن (FB_PAGE_TOKEN) فمش هنقرأ الرقم")
-        return None
-    url = (
-        "https://graph.facebook.com/v21.0/%s?fields=followers_count&access_token=%s"
-        % (FB_PAGE_ID, token)
-    )
-    try:
-        payload = json.loads(fetch(url, headers={"Accept": "application/json"}))
-    except Exception as exc:  # بنطبع نوع الخطأ بس عشان التوكن ميتطبعش
-        print("facebook: تعذر القراءة (%s)" % type(exc).__name__)
-        return None
-    value = payload.get("followers_count")
-    if isinstance(value, int):
-        return value
-    if isinstance(value, dict) and isinstance(value.get("data"), list):
-        return None
-    return None
-
-
 COLLECTORS = {
     "youtube": youtube_followers,
     "tiktok": tiktok_followers,
-    "facebook": facebook_followers,
 }
 
 
@@ -146,8 +129,13 @@ def main():
     for spec in PLATFORMS:
         old = previous.get(spec["id"], {})
         value = None
+        collector = COLLECTORS.get(spec["id"])
         try:
-            value = COLLECTORS[spec["id"]](spec["handle"])
+            if collector is None:
+                raise LookupError("manual")
+            value = collector(spec["handle"])
+        except LookupError:
+            pass  # منصة يدوية: بنسيب آخر قراءة زي ما هي
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
             print("تعذر قراءة %s: %s" % (spec["id"], exc))
         except Exception as exc:  # أي خطأ تاني ميوقفش التحديث

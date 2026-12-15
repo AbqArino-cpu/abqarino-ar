@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-15T00:45:00+00:00",
-  "last_check": "2026-12-15T00:45:00+00:00",
+  "updated": "2026-12-15T00:47:00+00:00",
+  "last_check": "2026-12-15T00:47:00+00:00",
   "platforms": [
     {
       "id": "youtube",
@@ -10,7 +10,7 @@
       "label": "مشترك",
       "auto": true,
       "followers": 49,
-      "updated": "2026-12-15T00:45:00+00:00",
+      "updated": "2026-12-15T00:47:00+00:00",
       "stale": false
     },
     {
@@ -21,18 +21,29 @@
       "label": "متابع",
       "auto": true,
       "followers": 0,
-      "updated": "2026-12-15T00:45:00+00:00",
+      "updated": "2026-12-15T00:47:00+00:00",
       "stale": false
     },
     {
-      "id": "facebook",
+      "id": "facebook-profile",
       "name": "فيسبوك",
-      "handle": "حكايات مصرية عبقرينو",
+      "handle": "Abqa Rino",
+      "url": "https://www.facebook.com/profile.php?id=61597409701535",
+      "label": "متابع",
+      "auto": false,
+      "followers": 54,
+      "updated": "2026-12-15T02:40:00+02:00",
+      "stale": true
+    },
+    {
+      "id": "facebook-page",
+      "name": "فيسبوك",
+      "handle": "حكايات مصرية - عبقرينو",
       "url": "https://www.facebook.com/profile.php?id=61597788980684",
       "label": "متابع",
-      "auto": true,
-      "followers": null,
-      "updated": null,
+      "auto": false,
+      "followers": 2,
+      "updated": "2026-12-15T02:40:00+02:00",
       "stale": true
     }
   ]

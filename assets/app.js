@@ -337,6 +337,21 @@
   };
   var PF_COLORS = { youtube: "#ff3b3b", tiktok: "#25f4ee", facebook: "#1877f2" };
 
+
+  // تاريخ آخر قراءة بشكل مقروء: ١٥ ديسمبر ٢٠٢٦، ٢:٤٠ ص
+  function fmtReadAt(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("ar-EG", {
+        day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit"
+      }).format(d);
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+
   function renderFollowers(data) {
     var box = document.getElementById("followersGrid");
     var sec = document.getElementById("followers");
@@ -344,14 +359,16 @@
     var list = (data && data.platforms) || [];
     if (!list.length) { if (sec) sec.hidden = true; return; }
     box.innerHTML = list.map(function (p) {
-      var color = PF_COLORS[p.id] || "var(--blue)";
-      var stale = (p.auto === false || p.stale === true) && p.followers != null;
+      var kind = p.id.indexOf("facebook") === 0 ? "facebook" : p.id;
+      var color = PF_COLORS[kind] || "var(--blue)";
+      var readAt = (p.auto === false || p.stale === true) && p.followers != null ? fmtReadAt(p.updated) : "";
+      var note = p.label + (readAt ? " \u00b7 \u0622\u062e\u0631 \u0642\u0631\u0627\u0621\u0629 " + readAt : "");
       return '<a class="follower reveal" href="' + p.url + '" target="_blank" rel="noopener" ' +
         'data-pf-id="' + p.id + '" style="--pf:' + color + '" data-stale="' + (stale ? "1" : "0") + '" aria-label="' + p.name + ' ' + p.handle + '">' +
         '<span class="follower-top"><span class="follower-ico">' + (PF_ICONS[p.id] || "") + '</span>' +
         '<span class="follower-handle">' + p.handle + '</span></span>' +
         '<b data-count="' + (p.followers == null ? "" : p.followers) + '">' + (p.followers == null ? "\u2014" : fmtNum(p.followers)) + '</b>' +
-        '<small>' + p.label + '</small></a>';
+        '<small>' + note + '</small></a>';
     }).join("");
     box.querySelectorAll("b[data-count]").forEach(function (el) {
       var v = el.dataset.count;
