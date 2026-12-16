@@ -25,7 +25,7 @@ const SHELL = [
   "data/stories.json",
   "data/scheduled.json",
   "map.html",
-  "assets/map.css?v=5",
+  "assets/map.css?v=6",
   "assets/map.js?v=8",
   "data/episodes.json",
   "data/followers.json"

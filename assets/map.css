@@ -40,7 +40,7 @@
   height: clamp(420px, 66vh, 700px); width: 100%;
   border-radius: var(--radius); border: 1px solid var(--line);
   background: var(--panel); box-shadow: var(--shadow-glow);
-  overflow: hidden;
+  overflow: hidden; z-index: 1;
 }
 .map-canvas.leaflet-container { font-family: inherit; }
 [data-theme="dark"] .leaflet-tile-pane { filter: invert(1) grayscale(.85) brightness(.92) contrast(.95); }
