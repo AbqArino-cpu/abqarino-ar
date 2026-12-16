@@ -16,6 +16,7 @@
 
   var state = { batch: "all", topic: "all", q: "" };
   var episodes = [];
+  var scheduled = {};   // أكواد فيديوهات مجدولة على يوتيوب (لسه مش منشورة)
   var map = null;
   var tiles = null;
   var layer = null;
@@ -24,6 +25,9 @@
 
   function fmtNum(n) {
     try { return Number(n).toLocaleString("ar-EG"); } catch (e) { return String(n); }
+  }
+  function isLive(e) {
+    return !!e.y && !scheduled[e.y];
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -130,16 +134,17 @@
 
   /* صورة الحلقة: صورتها المحفوظة، وإلا صورة يوتيوب، وإلا صورة بديلة برقم الحلقة */
   function thumbHtml(e) {
-    var src = e.th || (e.y ? YT_THUMB + e.y + "/mqdefault.jpg" : "");
+    var src = e.th || (isLive(e) ? YT_THUMB + e.y + "/mqdefault.jpg" : "");
     if (src) {
-      return '<span class="map-ep-thumb"><img src="' + src + '" alt="" loading="lazy" width="112" height="63"></span>';
+      return '<span class="map-ep-thumb"><img src="' + src + '" alt="" loading="lazy" width="112" height="63"' +
+        ' onerror="this.onerror=null;this.src=\'' + PLACEHOLDER + '\';this.classList.add(\'ph\')"></span>';
     }
     return '<span class="map-ep-thumb soon"><img src="' + PLACEHOLDER + '" alt="" loading="lazy" width="112" height="63"></span>';
   }
 
   /* كارت الحلقة: صورة + اسم + رقم، و«هتنزل قريب» وزرار مقفول لحد ما الحلقة تنزل */
   function epRow(e) {
-    var live = !!e.y;
+    var live = isLive(e);
     var action = live
       ? '<a class="map-ep-btn" href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">شوف الحلقة</a>'
       : '<button type="button" class="map-ep-btn off" disabled aria-disabled="true" title="الحلقة لسه ما نزلتش">' +
@@ -179,7 +184,7 @@
       var pl = byPlace[k];
       pl.eps.sort(function (a, b) { return (a.n || 9999) - (b.n || 9999); });
       var multi = pl.eps.length > 1;
-      var live = pl.eps.some(function (e) { return !!e.y; });
+      var live = pl.eps.some(isLive);
       var inner = multi ? fmtNum(pl.eps.length)
         : (live ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z"/></svg>' : "");
       var icon = L.divIcon({
@@ -220,7 +225,7 @@
     episodes.forEach(function (e) { if (e.p) seen[e.p.name] = 1; });
     var placesTotal = Object.keys(seen).length;
     if (state.batch === "all" && state.topic === "all" && !state.q) {
-      var liveTotal = episodes.filter(function (e) { return e.y && e.p; }).length;
+      var liveTotal = episodes.filter(function (e) { return isLive(e) && e.p; }).length;
       stats.innerHTML = "<span><b>" + fmtNum(episodes.length) + "</b> حلقة</span>" +
         "<span><b>" + fmtNum(placesTotal) + "</b> مكان على الخريطة</span>" +
         "<span><b>" + fmtNum(liveTotal) + "</b> حلقة نزلت</span>" +
@@ -404,8 +409,9 @@
     });
   }
 
-  function boot(data) {
+  function boot(data, sch) {
     episodes = (data.episodes || []).slice();
+    if (sch && sch.ids) sch.ids.forEach(function (id) { scheduled[id] = 1; });
     buildChips();
     initMap();
     initSearch();
@@ -421,8 +427,9 @@
     document.getElementById("mapHint").textContent = "";
   }
 
-  fetch(DATA_URL, { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(boot)
-    .catch(fail);
+  Promise.all([
+    fetch(DATA_URL, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("data/scheduled.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) { boot(res[0], res[1]); }).catch(fail);
 })();

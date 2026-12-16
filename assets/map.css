@@ -95,7 +95,7 @@
   display: grid; place-items: center;
 }
 .map-ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.map-ep-thumb.soon img { opacity: .45; }
+.map-ep-thumb.soon img, .map-ep-thumb img.ph { opacity: .45; }
 .map-ep-txt { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; flex: 1 1 auto; }
 .map-ep-num { font-size: 11.5px; font-weight: 800; color: var(--blue-2); }
 .map-ep.live .map-ep-num { color: var(--orange); }
