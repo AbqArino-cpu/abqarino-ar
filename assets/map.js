@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /* نفس عامل الخدمة اللي في الصفحة الرئيسية: عشان اللي يدخل الخريطة على طول يبقى عنده كاش وأوفلاين */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+
   var DATA_URL = "data/episodes.json";
   var TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   var ATTRIB = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';

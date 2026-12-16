@@ -1,6 +1,6 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v17";
+const CACHE_NAME = "abqarino-ar-v18";
 
 /* بيانات الموقع (الخريطة والقناة والعدادات) بتتجاب من النت الأول بمهلة قصيرة،
    ولو النت وقع أو اتأخر بترجع لآخر نسخة محفوظة. عشان الزائر الراجع يشوف
@@ -26,7 +26,7 @@ const SHELL = [
   "data/scheduled.json",
   "map.html",
   "assets/map.css",
-  "assets/map.js",
+  "assets/map.js?v=5",
   "data/episodes.json",
   "data/followers.json"
 ];
