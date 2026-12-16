@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:00:11+00:00",
+  "updated": "2026-12-16T16:05:15+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 56,
     "views": 21185,
-    "videoCount": 81,
+    "videoCount": 82,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "ltrEiXoWbds",
+      "title": "نجيب الريحاني.. أول نجم كوميديا في مصر",
+      "published": "2026-12-16T16:00:12+00:00",
+      "views": 0
+    },
     {
       "id": "ZiNPaxF2u2M",
       "title": "بحيرة قارون.. بحيرة في الصحرا فيها سمك بحري | حكايات مصرية 204",
