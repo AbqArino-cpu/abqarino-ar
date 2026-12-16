@@ -1,6 +1,12 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v16";
+const CACHE_NAME = "abqarino-ar-v17";
+
+/* بيانات الموقع (الخريطة والقناة والعدادات) بتتجاب من النت الأول بمهلة قصيرة،
+   ولو النت وقع أو اتأخر بترجع لآخر نسخة محفوظة. عشان الزائر الراجع يشوف
+   أي تحديث في الحلقات والدبابيس من غير ما يمسح الكاش. */
+const DATA_TIMEOUT_MS = 4000;
+const NAV_TIMEOUT_MS = 8000;
 
 const SHELL = [
   "./",
@@ -62,16 +68,39 @@ async function cacheFirst(request) {
   }
 }
 
-async function networkFirst(request, cacheKeyPath) {
+function fetchWithTimeout(request, ms) {
+  if (typeof AbortController === "undefined") return fetch(request);
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, ms);
+  return fetch(request, { signal: controller.signal }).then(function (response) {
+    clearTimeout(timer);
+    return response;
+  }, function (err) {
+    clearTimeout(timer);
+    throw err;
+  });
+}
+
+async function cachedCopy(request, cacheKeyPath) {
+  const cached = (await caches.match(request, { ignoreSearch: true })) ||
+    (cacheKeyPath ? await caches.match(shellUrl(cacheKeyPath)) : null);
+  return cached || null;
+}
+
+async function networkFirst(request, cacheKeyPath, timeoutMs) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const response = await fetch(request);
-    if (response && response.ok) cache.put(shellUrl(cacheKeyPath), response.clone());
+    const response = await fetchWithTimeout(request, timeoutMs);
+    if (response && response.ok) {
+      cache.put(shellUrl(cacheKeyPath), response.clone());
+      return response;
+    }
+    const stale = await cachedCopy(request, cacheKeyPath);
+    if (stale) return stale;
     return response;
   } catch (e) {
-    const cached = (await caches.match(request, { ignoreSearch: true })) ||
-      (cacheKeyPath ? await caches.match(shellUrl(cacheKeyPath)) : null);
-    if (cached) return cached;
+    const stale = await cachedCopy(request, cacheKeyPath);
+    if (stale) return stale;
     if (request.mode === "navigate") {
       return new Response(
         '<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مفيش نت</title>' +
@@ -92,15 +121,13 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request, "index.html"));
+    event.respondWith(networkFirst(request, "index.html", NAV_TIMEOUT_MS));
     return;
   }
-  if (url.pathname.endsWith("/data/channel.json")) {
-    event.respondWith(networkFirst(request, "data/channel.json"));
-    return;
-  }
-  if (url.pathname.endsWith("/data/followers.json")) {
-    event.respondWith(networkFirst(request, "data/followers.json"));
+  /* كل ملفات data/*.json: نت الأول، والكاش بس لو النت وقع */
+  const dataAt = url.pathname.indexOf("/data/");
+  if (dataAt !== -1 && url.pathname.endsWith(".json")) {
+    event.respondWith(networkFirst(request, url.pathname.slice(dataAt + 1), DATA_TIMEOUT_MS));
     return;
   }
   event.respondWith(cacheFirst(request));
