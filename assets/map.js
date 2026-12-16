@@ -12,12 +12,14 @@
   var ATTRIB = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   var YT_THUMB = "https://i.ytimg.com/vi/";
   var YT_WATCH = "https://www.youtube.com/watch?v=";
+  var PLACEHOLDER = "assets/thumb-placeholder.svg";
 
   var state = { batch: "all", topic: "all", q: "" };
   var episodes = [];
   var map = null;
   var tiles = null;
   var layer = null;
+  var liveLayer = null;
   var markerIndex = {};
 
   function fmtNum(n) {
@@ -104,6 +106,7 @@
     } else {
       map.fitBounds([[21.9, 24.6], [31.75, 36.2]], { padding: [18, 18] });
     }
+    liveLayer = L.layerGroup().addTo(map);
     layer = (L.markerClusterGroup ? L.markerClusterGroup({
       maxClusterRadius: 38,
       spiderfyOnMaxZoom: true,
@@ -121,24 +124,35 @@
     }) : L.layerGroup()).addTo(map);
   }
 
-  function thumbHtml(e) {
-    if (e.th) {
-      return '<span class="map-ep-thumb"><img src="' + e.th + '" alt="" loading="lazy" width="84" height="48"></span>';
-    }
-    if (e.y) {
-      return '<span class="map-ep-thumb"><img src="' + YT_THUMB + e.y + '/mqdefault.jpg" alt="" loading="lazy" width="84" height="48"></span>';
-    }
-    return '<span class="map-ep-thumb soon"><i>' + fmtNum(e.n) + "</i></span>";
+  function epLabel(e) {
+    return e.n ? "الحلقة " + fmtNum(e.n) : "حكاية جديدة";
   }
 
-  function epRow(e) {
-    var head = '<span class="map-ep-head"><b>الحلقة ' + fmtNum(e.n) + "</b>" +
-      (e.y ? "" : '<em class="soon-tag">قريبًا</em>') + "</span>";
-    var inner = thumbHtml(e) + '<span class="map-ep-txt">' + head + "<small>" + esc(e.t) + "</small></span>";
-    if (e.y) {
-      return '<a class="map-ep" href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">' + inner + "</a>";
+  /* صورة الحلقة: صورتها المحفوظة، وإلا صورة يوتيوب، وإلا صورة بديلة برقم الحلقة */
+  function thumbHtml(e) {
+    var src = e.th || (e.y ? YT_THUMB + e.y + "/mqdefault.jpg" : "");
+    if (src) {
+      return '<span class="map-ep-thumb"><img src="' + src + '" alt="" loading="lazy" width="112" height="63"></span>';
     }
-    return '<div class="map-ep">' + inner + "</div>";
+    return '<span class="map-ep-thumb soon"><img src="' + PLACEHOLDER + '" alt="" loading="lazy" width="112" height="63"></span>';
+  }
+
+  /* كارت الحلقة: صورة + اسم + رقم، و«هتنزل قريب» وزرار مقفول لحد ما الحلقة تنزل */
+  function epRow(e) {
+    var live = !!e.y;
+    var action = live
+      ? '<a class="map-ep-btn" href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">شوف الحلقة</a>'
+      : '<button type="button" class="map-ep-btn off" disabled aria-disabled="true" title="الحلقة لسه ما نزلتش">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v2H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-1V7a5 5 0 0 0-5-5Zm0 2a3 3 0 0 1 3 3v2H9V7a3 3 0 0 1 3-3Zm0 9a1.6 1.6 0 0 1 .8 3v2h-1.6v-2a1.6 1.6 0 0 1 .8-3Z"/></svg>' +
+        "شوف الحلقة</button>";
+    return '<article class="map-ep' + (live ? " live" : "") + '">' +
+      thumbHtml(e) +
+      '<div class="map-ep-txt">' +
+        '<span class="map-ep-num">' + epLabel(e) + "</span>" +
+        '<span class="map-ep-title">' + esc(e.t) + "</span>" +
+        (live ? "" : '<span class="map-ep-soon">هتنزل قريب</span>') +
+        action +
+      "</div></article>";
   }
 
   function popupHtml(place) {
@@ -146,9 +160,12 @@
       '<div class="map-card-eps">' + place.eps.map(epRow).join("") + "</div></div>";
   }
 
+  /* كل مكان عليه حكاية نزلت بياخد دبوس لوحده (مش بيتلم في مجموعة) عشان يبان
+     على الخريطة أول ما تفتح، والباقي بيتلم في مجموعات عادي */
   function drawMarkers(list) {
     if (!layer) return 0;
     layer.clearLayers();
+    liveLayer.clearLayers();
     markerIndex = {};
     var byPlace = {};
     list.forEach(function (e) {
@@ -160,18 +177,21 @@
     var shown = 0;
     Object.keys(byPlace).forEach(function (k) {
       var pl = byPlace[k];
-      pl.eps.sort(function (a, b) { return a.n - b.n; });
+      pl.eps.sort(function (a, b) { return (a.n || 9999) - (b.n || 9999); });
       var multi = pl.eps.length > 1;
+      var live = pl.eps.some(function (e) { return !!e.y; });
+      var inner = multi ? fmtNum(pl.eps.length)
+        : (live ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z"/></svg>' : "");
       var icon = L.divIcon({
         className: "map-pin",
-        html: '<span class="pin-dot' + (multi ? " multi" : "") + '">' + (multi ? fmtNum(pl.eps.length) : "") + "</span>",
+        html: '<span class="pin-dot' + (multi ? " multi" : "") + (live ? " live" : "") + '">' + inner + "</span>",
         iconSize: [26, 26],
         iconAnchor: [13, 13],
         popupAnchor: [0, -14]
       });
-      var marker = L.marker([pl.lat, pl.lng], { icon: icon, title: pl.name, riseOnHover: true });
-      marker.bindPopup(popupHtml(pl), { maxWidth: 340, minWidth: 240, autoPanPadding: [24, 24] });
-      marker.addTo(layer);
+      var marker = L.marker([pl.lat, pl.lng], { icon: icon, title: pl.name, riseOnHover: true, zIndexOffset: live ? 600 : 0 });
+      marker.bindPopup(popupHtml(pl), { maxWidth: 340, minWidth: 250, autoPanPadding: [20, 20] });
+      marker.addTo(live ? liveLayer : layer);
       markerIndex[k] = marker;
       shown++;
     });
@@ -185,14 +205,7 @@
       box.innerHTML = '<p class="map-empty">مفيش حكايات مطابقة للفلتر ده.</p>';
       return 0;
     }
-    box.innerHTML = loose.map(function (e) {
-      var link = e.y
-        ? '<a href="' + YT_WATCH + e.y + '" target="_blank" rel="noopener">شوف الحلقة</a>'
-        : '<span class="soon">قريبًا</span>';
-      return '<article class="map-item"><span class="num">' + (e.n ? fmtNum(e.n) : "جديد") + "</span>" +
-        '<div class="body"><b>' + esc(e.t) + "</b>" +
-        '<div class="meta"><span class="tag">' + esc(e.topic) + "</span>" + link + "</div></div></article>";
-    }).join("");
+    box.innerHTML = loose.map(epRow).join("");
     return loose.length;
   }
 
@@ -207,8 +220,10 @@
     episodes.forEach(function (e) { if (e.p) seen[e.p.name] = 1; });
     var placesTotal = Object.keys(seen).length;
     if (state.batch === "all" && state.topic === "all" && !state.q) {
+      var liveTotal = episodes.filter(function (e) { return e.y && e.p; }).length;
       stats.innerHTML = "<span><b>" + fmtNum(episodes.length) + "</b> حلقة</span>" +
         "<span><b>" + fmtNum(placesTotal) + "</b> مكان على الخريطة</span>" +
+        "<span><b>" + fmtNum(liveTotal) + "</b> حلقة نزلت</span>" +
         "<span><b>" + fmtNum(episodes.length - placedTotal) + "</b> حكاية في القائمة</span>";
     } else {
       stats.innerHTML = "<span>ظاهر دلوقتي: <b>" + fmtNum(list.length) + "</b> حلقة</span>" +
@@ -221,7 +236,7 @@
     } else if (!markerCount) {
       hint.textContent = "الحكايات اللي ظاهرة مالهاش مكان على الخريطة، لقيتها في القائمة تحت.";
     } else {
-      hint.textContent = "دوس على أي نقطة تشوف الحلقة. النقط البرتقاني فيها أكتر من حكاية في نفس المكان.";
+      hint.textContent = "دوس على أي نقطة يفتح كارت الحلقة. الذهبي = حلقة نزلت، الأزرق = لسه هتنزل، والرقم = عدد الحكايات في نفس المكان.";
     }
   }
 
@@ -349,7 +364,10 @@
     if (!ep || !ep.p) return;
     var mk = markerIndex[ep.p.name];
     if (!mk) return;
-    if (layer.zoomToShowLayer) {
+    if (liveLayer && liveLayer.hasLayer(mk)) {
+      map.setView([ep.p.lat, ep.p.lng], 11);
+      mk.openPopup();
+    } else if (layer.zoomToShowLayer) {
       layer.zoomToShowLayer(mk, function () { mk.openPopup(); });
     } else {
       map.setView([ep.p.lat, ep.p.lng], 11);

@@ -57,7 +57,17 @@
   color: #fff; font-size: 12px; font-weight: 800; font-family: Cairo, sans-serif;
   transition: transform .15s ease;
 }
-.map-pin .pin-dot.multi { background: radial-gradient(circle at 30% 30%, #ffb066, #ff7a1a 60%, #8a3a06); box-shadow: 0 0 0 4px rgba(255, 122, 26, .22), 0 6px 14px rgba(0, 0, 0, .45); }
+.map-pin .pin-dot svg { width: 12px; height: 12px; fill: #fff; }
+.map-pin .pin-dot.multi { background: radial-gradient(circle at 30% 30%, #2a7bd6, #15539c 60%, #0b3f7a); box-shadow: 0 0 0 4px rgba(30, 143, 255, .18), 0 6px 14px rgba(0, 0, 0, .45); }
+.map-pin .pin-dot.live {
+  background: radial-gradient(circle at 30% 30%, #ffcf7d, #ff8a1a 58%, #8a3a06);
+  box-shadow: 0 0 0 5px rgba(255, 138, 26, .26), 0 6px 16px rgba(0, 0, 0, .5);
+  animation: pinPulse 2.8s ease-in-out infinite;
+}
+@keyframes pinPulse {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(255, 138, 26, .26), 0 6px 16px rgba(0, 0, 0, .5); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 138, 26, .08), 0 6px 16px rgba(0, 0, 0, .5); }
+}
 .map-pin:hover .pin-dot { transform: scale(1.12); }
 
 /* كارت الحلقة داخل البوب أب */
@@ -70,53 +80,45 @@
 .leaflet-popup-tip { background: var(--panel); border: 1px solid var(--line); }
 .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
 
+.map-card { width: 300px; max-width: calc(100vw - 96px); }
 .map-card-place { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--blue-2); letter-spacing: .2px; }
-.map-card-eps { display: flex; flex-direction: column; gap: 8px; }
+.map-card-eps { display: flex; flex-direction: column; gap: 10px; max-height: 330px; overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 2px; }
 .map-ep {
   display: flex; align-items: flex-start; gap: 10px;
-  padding: 8px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--panel2); min-width: 250px;
+  padding: 9px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--panel2); min-width: 0;
 }
-a.map-ep:hover { border-color: var(--blue); background: var(--grad-soft); }
+.map-ep.live { border-color: rgba(255, 138, 26, .42); background: linear-gradient(180deg, rgba(255, 138, 26, .08), transparent 60%), var(--panel2); }
 .map-ep-thumb {
-  flex: 0 0 84px; width: 84px; height: 48px; border-radius: 8px; overflow: hidden;
-  background: var(--panel); border: 1px solid var(--line);
+  position: relative; flex: 0 0 112px; width: 112px; height: 63px;
+  border-radius: 10px; overflow: hidden; background: var(--panel); border: 1px solid var(--line);
   display: grid; place-items: center;
 }
 .map-ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.map-ep-thumb.soon { background: var(--grad-soft); color: var(--blue-2); }
-.map-ep-thumb i { font-style: normal; font-weight: 800; font-size: 15px; }
+.map-ep-thumb.soon img { opacity: .45; }
 .map-ep-txt { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; flex: 1 1 auto; }
-.map-ep-head { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
-.map-ep-head b { font-size: 12px; color: var(--muted); font-weight: 700; }
-.map-ep-txt small { font-size: 14px; line-height: 1.55; color: var(--text); }
-.soon-tag {
-  font-style: normal; font-size: 11px; font-weight: 800; color: var(--orange);
-  border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; line-height: 1.7;
+.map-ep-num { font-size: 11.5px; font-weight: 800; color: var(--blue-2); }
+.map-ep.live .map-ep-num { color: var(--orange); }
+.map-ep-title { font-size: 14px; line-height: 1.55; color: var(--text); font-weight: 700; }
+.map-ep-soon { font-size: 11.5px; font-weight: 800; color: var(--orange); }
+.map-ep-btn {
+  align-self: flex-start; margin-top: 3px;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 30px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1;
+  text-decoration: none; cursor: pointer; color: #fff;
+  background: linear-gradient(110deg, #2f8dff, #1e6fd6);
 }
+a.map-ep-btn:hover { filter: brightness(1.09); }
+.map-ep-btn svg { width: 12px; height: 12px; fill: currentColor; margin-inline-end: 5px; flex: 0 0 auto; }
+.map-ep-btn.off { background: var(--panel); color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; opacity: .85; }
 
 /* ---------- قائمة الحكايات اللي بره الخريطة ---------- */
 .map-list-section { margin-top: 42px; }
 .map-list-section h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; }
 .map-list-sub { color: var(--muted); margin: 8px 0 18px; font-size: 15px; }
-.map-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.map-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 12px 14px; border-radius: 14px;
-  background: var(--card-bg); border: 1px solid var(--line);
-}
-.map-item .num {
-  flex: 0 0 auto; min-width: 38px; height: 26px; padding: 0 8px;
-  display: grid; place-items: center; border-radius: 999px;
-  background: var(--grad-soft); border: 1px solid var(--line-soft);
-  color: var(--blue-2); font-size: 12px; font-weight: 800;
-}
-.map-item .body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.map-item .body b { font-size: 15px; font-weight: 700; line-height: 1.5; }
-.map-item .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.map-item .meta .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
-.map-item .meta a { color: var(--blue-2); font-weight: 700; }
-.map-item .meta .soon { color: var(--orange); font-weight: 700; }
+.map-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .map-empty { color: var(--muted); padding: 18px 4px; }
 
 @media (max-width: 680px) {
@@ -132,7 +134,9 @@ a.map-ep:hover { border-color: var(--blue); background: var(--grad-soft); }
   .map-stats { font-size: 13px; gap: 6px 14px; }
   .map-canvas { height: 58vh; min-height: 380px; }
   .map-list { grid-template-columns: 1fr; }
-  .map-ep { min-width: 200px; }
+  .map-ep-thumb { flex: 0 0 92px; width: 92px; height: 52px; }
+  .map-card { width: 290px; }
+  .map-card-eps { max-height: 46vh; }
 }
 
 /* مجموعات النقط */
