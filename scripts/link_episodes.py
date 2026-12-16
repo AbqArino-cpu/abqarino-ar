@@ -36,6 +36,8 @@ CHANNEL_PATH = os.path.join(ROOT, "data", "channel.json")
 LINKS_PATH = os.path.join(ROOT, "data", "episode-links.json")
 SCHEDULED_PATH = os.path.join(ROOT, "data", "scheduled.json")
 
+CHANNEL_ID = "UCFeJPAQVJoe0-pqlqoxtgzw"
+FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
 OEMBED_URL = "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={}&format=json"
 OEMBED_UA = "Mozilla/5.0 (compatible; abqarino-site/1.0; +https://abqarino-cpu.github.io/abqarino-ar/)"
 
@@ -146,27 +148,56 @@ def pick_video(candidates):
 
 
 _public_cache = {}
+_feed_ids = None
+_feed_loaded = False
 
 
-def is_public(video_id):
-    """True لو الفيديو منشور للعامة، False لو مش متاح، None لو مش قادر أتأكد."""
-    if video_id in _public_cache:
-        return _public_cache[video_id]
+def feed_public_ids():
+    """أكواد الفيديوهات اللي في فيد القناة: الفيد بيطلع المنشور للعامة بس."""
+    global _feed_ids, _feed_loaded
+    if _feed_loaded:
+        return _feed_ids
+    _feed_loaded = True
+    try:
+        request = urllib.request.Request(FEED_URL, headers={"User-Agent": OEMBED_UA})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            xml = response.read().decode("utf-8", "replace")
+        _feed_ids = set(re.findall(r"<yt:videoId>([A-Za-z0-9_-]{11})</yt:videoId>", xml)) or None
+    except Exception:
+        _feed_ids = None
+    return _feed_ids
+
+
+def oembed_public(video_id):
+    """True/False من oEmbed، وNone لو مش قادر أتأكد (شبكة أو رد غريب)."""
     request = urllib.request.Request(
         OEMBED_URL.format(video_id),
         headers={"User-Agent": OEMBED_UA, "Accept": "application/json"},
     )
-    result = None
     try:
         with urllib.request.urlopen(request, timeout=8) as response:
-            result = response.status == 200
+            return response.status == 200
     except urllib.error.HTTPError as error:
         if error.code in (401, 403, 404, 410):
-            result = False
-        else:
-            result = None
+            return False
+        return None
     except Exception:
-        result = None
+        return None
+
+
+def is_public(video_id):
+    """True لو الفيديو منشور للعامة، False لو مش متاح، None لو مش قادر أتأكد.
+
+    الأول بنشوف فيد القناة (رخيص ومضمون)، ولو الفيديو مش في الفيد (مثلاً قديم
+    وخرج من آخر ١٥) بنسأل oEmbed.
+    """
+    if video_id in _public_cache:
+        return _public_cache[video_id]
+    feed = feed_public_ids()
+    if feed is not None and video_id in feed:
+        result = True
+    else:
+        result = oembed_public(video_id)
     _public_cache[video_id] = result
     return result
 
