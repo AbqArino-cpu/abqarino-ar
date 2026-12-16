@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="عبقرينو">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1428"/>
+      <stop offset="0.55" stop-color="#101d37"/>
+      <stop offset="1" stop-color="#0b1428"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e8fff"/>
+      <stop offset="1" stop-color="#ff7a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="320" cy="180" r="74" fill="none" stroke="url(#ring)" stroke-width="3" opacity="0.55"/>
+  <path d="M300 142 L364 180 L300 218 Z" fill="url(#ring)"/>
+  <text x="320" y="272" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#a0b0cc">عبقرينو</text>
+</svg>

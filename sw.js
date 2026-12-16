@@ -1,13 +1,14 @@
 /* عامل الخدمة: بيخلي الموقع يفتح من غير نت ويعرض آخر بيانات محفوظة */
 
-const CACHE_NAME = "abqarino-ar-v15";
+const CACHE_NAME = "abqarino-ar-v16";
 
 const SHELL = [
   "./",
   "index.html",
   "assets/style.css",
   "assets/app.js",
-  "assets/avatar.png",
+  "assets/avatar.webp",
+  "assets/thumb-placeholder.svg",
   "manifest.webmanifest",
   "favicon.png",
   "icon-192.png",

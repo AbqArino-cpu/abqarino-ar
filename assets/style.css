@@ -175,7 +175,7 @@ header.site-head {
   box-shadow: 0 40px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(30, 143, 255, .18);
   border: 1px solid var(--line);
 }
-.hero-tilt img { width: 100%; height: auto; aspect-ratio: 1476 / 1231; object-fit: cover; }
+.hero-tilt img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
 .hero-floor {
   position: absolute; bottom: -30px; inset-inline: 12%;
   height: 70px; border-radius: 50%;
@@ -632,6 +632,9 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; }
   opacity: 0; transition: opacity .45s;
 }
 .daily-thumb img.is-loaded { opacity: 1; }
+.daily-thumb img.is-placeholder,
+.video-card .thumb img.is-placeholder,
+.top-card .t-thumb img.is-placeholder { object-fit: cover; }
 .daily-badge {
   position: absolute; top: 12px; inset-inline-start: 12px;
   padding: 5px 13px; border-radius: 999px;

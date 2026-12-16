@@ -107,24 +107,59 @@
   // الكارت الكبير (حكاية النهارده) بجودة أعلى
   function thumbHQ(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
+  // يوتيوب بيرجع مربع رمادي ١٢٠×٩٠ (بحجم ١ كيلو تقريبًا) لو الفيديو مالوش صورة حقيقية،
+  // واللينك بيرجع 200 OK مش خطأ — فالمعيار بتاعنا هو مقاس الصورة نفسه مش إنها حمّلت.
+  var THUMB_LEVELS = ["maxresdefault", "hqdefault", "mqdefault", "default"];
+  var MIN_REAL_THUMB = 200; // أي صورة عرضها ١٢٠ بكسل أو أقل = المربع الرمادي
+  var PLACEHOLDER_IMG = "assets/thumb-placeholder.svg";
+
+  function thumbLevelOf(url) {
+    var m = /\/vi\/[^/]+\/([a-z0-9]+)\.(?:jpg|jpeg|webp)/i.exec(url || "");
+    return m ? THUMB_LEVELS.indexOf(m[1]) : -1;
+  }
+
   function fixImg(img) {
-    function use(level) {
-      if (!img.dataset.id) return;
-      img.dataset.fb = level;
-      img.src = "https://i.ytimg.com/vi/" + img.dataset.id + "/" +
-        (level === "hq" ? "hqdefault" : level === "mq" ? "mqdefault" : "default") + ".jpg";
-    }
-    img.addEventListener("error", function () {
-      var fb = img.dataset.fb;
-      if (!fb) { use(img.dataset.hq ? "hq" : "mq"); return; }
-      if (fb === "hq") { use("mq"); return; }
-      if (fb === "mq") use("sd");
-    });
-    img.addEventListener("load", function () {
+    if (!img.dataset.id || img.dataset.fixdone) return;
+    img.dataset.fixdone = "1";
+    var id = img.dataset.id;
+    var level = thumbLevelOf(img.currentSrc || img.src);
+    if (level < 0) level = THUMB_LEVELS.indexOf(img.dataset.fb || "");
+    if (level < 0) level = 1; // hqdefault هو الافتراضي في الكروت
+    var done = false;
+
+    function ok() {
+      done = true;
+      img.classList.remove("is-placeholder");
       img.classList.add("is-loaded");
-      // يوتيوب بيرجع صورة رمادية صغيرة لو الفيديو مالوش صورة بالمقاس المطلوب
-      if (!img.dataset.fb && img.naturalWidth && img.naturalWidth < 400) use(img.dataset.hq ? "hq" : "mq");
-    });
+    }
+
+    function placeholder() {
+      done = true;
+      img.classList.add("is-placeholder");
+      img.removeAttribute("width");
+      img.removeAttribute("height");
+      img.src = PLACEHOLDER_IMG;
+      img.classList.add("is-loaded");
+    }
+
+    function next() {
+      if (done) return;
+      level += 1;
+      if (level >= THUMB_LEVELS.length) { placeholder(); return; }
+      img.dataset.fb = THUMB_LEVELS[level];
+      img.src = "https://i.ytimg.com/vi/" + id + "/" + THUMB_LEVELS[level] + ".jpg";
+      if (img.complete) check();
+    }
+
+    function check() {
+      if (done || !img.complete) return;
+      if (img.naturalWidth > MIN_REAL_THUMB) { ok(); return; }
+      next();
+    }
+
+    img.addEventListener("load", check);
+    img.addEventListener("error", next);
+    if (img.complete) check();
   }
 
   function catsOf(v) {
@@ -199,6 +234,67 @@
       .catch(function () {});
   }
 
+  // كاش في الذاكرة + في المتصفح: الفيديو ده ليه صورة حقيقية على يوتيوب ولا لأ
+  // (عشان الزائر اللي بيرجع تاني ما ينزّلش صور زيادة كل مرة)
+  var thumbKnown = {};
+  var THUMB_CACHE_KEY = "abqarino-thumb-known-v1";
+
+  function loadThumbCache() {
+    try {
+      var raw = window.localStorage.getItem(THUMB_CACHE_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") {
+        Object.keys(obj).forEach(function (k) {
+          if (obj[k] === true || obj[k] === false) thumbKnown[k] = obj[k];
+        });
+      }
+    } catch (e) {}
+  }
+
+  function saveThumbCache() {
+    try {
+      var keys = Object.keys(thumbKnown);
+      if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(function (k) { delete thumbKnown[k]; });
+      window.localStorage.setItem(THUMB_CACHE_KEY, JSON.stringify(thumbKnown));
+    } catch (e) {}
+  }
+
+  loadThumbCache();
+
+  function probeThumb(id) {
+    if (Object.prototype.hasOwnProperty.call(thumbKnown, id)) return Promise.resolve(thumbKnown[id]);
+    return new Promise(function (resolve) {
+      var im = new Image();
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        thumbKnown[id] = ok;
+        saveThumbCache();
+        resolve(ok);
+      }
+      im.onload = function () { finish(im.naturalWidth > MIN_REAL_THUMB); };
+      im.onerror = function () { finish(false); };
+      // mqdefault خفيفة (١٠–١٥ كيلو) وبكفاية نعرف بيها إذا كانت الصورة حقيقية
+      im.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg";
+      setTimeout(function () { finish(false); }, 8000);
+    });
+  }
+
+  // بنلف على الحكايات بداية من حكاية اليوم لحد ما نلاقي واحدة صورتها حقيقية
+  function pickDailyIndex(list, start) {
+    var tries = Math.min(list.length, 6);
+    var jobs = [];
+    for (var k = 0; k < tries; k++) jobs.push(probeThumb(list[(start + k) % list.length].id));
+    return Promise.all(jobs).then(function (res) {
+      for (var k = 0; k < res.length; k++) if (res[k]) return (start + k) % list.length;
+      return -1;
+    });
+  }
+
+  var dailyBusy = false;
+
   function renderDaily() {
     var box = document.getElementById("dailyCard");
     var sec = document.getElementById("daily");
@@ -208,7 +304,15 @@
     if (!list.length) list = state.videos.slice().sort(function (a, b) { return new Date(a.published || 0) - new Date(b.published || 0); });
     if (!list.length) return;
     var idx = ((dayNumber(cairoToday()) % list.length) + list.length) % list.length;
-    var v = list[idx];
+    if (box.dataset.vid === list[idx].id || dailyBusy) return;
+    dailyBusy = true;
+    pickDailyIndex(list, idx).then(function (found) {
+      dailyBusy = false;
+      paintDaily(box, sec, found >= 0 ? list[found] : list[idx]);
+    });
+  }
+
+  function paintDaily(box, sec, v) {
     if (box.dataset.vid === v.id) return;
     box.dataset.vid = v.id;
     box.innerHTML =
