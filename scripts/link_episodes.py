@@ -15,6 +15,9 @@
 4. بيكتب y في الصف بس. أي صف ليه y مختلف متسجل قبل كده مبيتغيرش، وبيتسجل كتعارض.
 5. data/episode-links.json (اختياري) بيربط رقم الحلقة بكود الفيديو يدوي،
    للحلقات القديمة اللي عنوانها مفيهوش رقم. الربط اليدوي ليه الأولوية.
+6. قبل ما يكتب y لأي فيديو، بيتأكد إن الفيديو منشور فعلاً (oEmbed): الفيديو
+   المجدول أو الخاص بيرجع 401/403/404، فمش بيتربط والصف بيفضل «قريبًا» لحد
+   ما ينشر. ولو الفيديو اللي في data/scheduled.json بقى منشور، بيتشال منه.
 
 بيشتغل من GitHub Actions مع تحديث القناة كل ٥ دقايق.
 """
@@ -23,11 +26,18 @@ import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
+from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EPISODES_PATH = os.path.join(ROOT, "data", "episodes.json")
 CHANNEL_PATH = os.path.join(ROOT, "data", "channel.json")
 LINKS_PATH = os.path.join(ROOT, "data", "episode-links.json")
+SCHEDULED_PATH = os.path.join(ROOT, "data", "scheduled.json")
+
+OEMBED_URL = "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={}&format=json"
+OEMBED_UA = "Mozilla/5.0 (compatible; abqarino-site/1.0; +https://abqarino-cpu.github.io/abqarino-ar/)"
 
 MAX_EPISODE = 250
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -135,6 +145,54 @@ def pick_video(candidates):
     return None, "أكتر من شورت بنفس الرقم"
 
 
+_public_cache = {}
+
+
+def is_public(video_id):
+    """True لو الفيديو منشور للعامة، False لو مش متاح، None لو مش قادر أتأكد."""
+    if video_id in _public_cache:
+        return _public_cache[video_id]
+    request = urllib.request.Request(
+        OEMBED_URL.format(video_id),
+        headers={"User-Agent": OEMBED_UA, "Accept": "application/json"},
+    )
+    result = None
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            result = response.status == 200
+    except urllib.error.HTTPError as error:
+        if error.code in (401, 403, 404, 410):
+            result = False
+        else:
+            result = None
+    except Exception:
+        result = None
+    _public_cache[video_id] = result
+    return result
+
+
+def prune_scheduled():
+    """بيشيل من data/scheduled.json أي فيديو بقى منشور فعلاً."""
+    data = load_json(SCHEDULED_PATH)
+    if not isinstance(data, dict) or not isinstance(data.get("ids"), list):
+        return []
+    keep, removed = [], []
+    for video_id in data["ids"]:
+        video_id = str(video_id or "").strip()
+        if not VIDEO_ID_RE.match(video_id):
+            continue
+        if is_public(video_id) is True:
+            removed.append(video_id)
+        else:
+            keep.append(video_id)
+    if removed:
+        data["ids"] = keep
+        data["updated"] = datetime.now().astimezone().replace(microsecond=0).isoformat()
+        with open(SCHEDULED_PATH, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    return removed
+
+
 def main():
     data = load_json(EPISODES_PATH)
     channel = load_json(CHANNEL_PATH, {})
@@ -176,6 +234,7 @@ def main():
     upgraded = []
     conflicts = []
     skipped = []
+    blocked = []
 
     for number in sorted(rows):
         episode = rows[number]
@@ -200,12 +259,22 @@ def main():
         if current and current != chosen:
             # ترقية مسموحة: الصف مربوط بشورت، وطلع الفيديو الطويل لنفس الحلقة
             if shorts.get(current) and not shorts.get(chosen):
-                episode["y"] = chosen
-                upgraded.append((number, current, chosen))
+                state = is_public(chosen)
+                if state is True:
+                    episode["y"] = chosen
+                    upgraded.append((number, current, chosen))
+                else:
+                    blocked.append((number, chosen, state))
                 continue
             conflicts.append((number, current, chosen, source))
             continue
         if current == chosen:
+            continue
+
+        state = is_public(chosen)
+        if state is not True:
+            # فيديو مجدول أو مش متاح: مش بنربطه، والصف بيفضل «قريبًا» لحد ما ينشر
+            blocked.append((number, chosen, state))
             continue
 
         episode["y"] = chosen
@@ -237,10 +306,19 @@ def main():
         print("متربطتش (رقم مكرر أو مش واضح):", len(skipped))
         for number, reason in skipped:
             print("   ", number, "-", reason)
+    if blocked:
+        print("فيديوهات لسه مش منشورة (مش هتتربط، الصف بيفضل «قريبًا»):", len(blocked))
+        for number, video_id, state in blocked:
+            print("   ", number, "->", "https://www.youtube.com/watch?v=" + video_id,
+                  "| مش متاح للعامة" if state is False else "| مش قادر أتأكد")
     if conflicts:
         print("تعارضات (الصف كان ليه كود تاني، متغيرش):", len(conflicts))
         for number, old, new, source in conflicts:
             print("   ", number, "- المحفوظ:", old, "| الجديد المقترح:", new, "(" + source + ")")
+
+    released = prune_scheduled()
+    if released:
+        print("نزلت واتشالت من data/scheduled.json:", len(released), "|", ", ".join(released))
 
     print(
         "الإجمالي:",

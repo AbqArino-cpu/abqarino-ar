@@ -40,7 +40,7 @@
   height: clamp(420px, 66vh, 700px); width: 100%;
   border-radius: var(--radius); border: 1px solid var(--line);
   background: var(--panel); box-shadow: var(--shadow-glow);
-  overflow: hidden; z-index: 1;
+  overflow: hidden;
 }
 .map-canvas.leaflet-container { font-family: inherit; }
 [data-theme="dark"] .leaflet-tile-pane { filter: invert(1) grayscale(.85) brightness(.92) contrast(.95); }
@@ -76,12 +76,21 @@
   border: 1px solid var(--line); border-radius: 16px;
   box-shadow: 0 20px 45px rgba(0, 0, 0, .5);
 }
-.leaflet-popup-content { margin: 14px 14px 12px; width: auto !important; }
+.leaflet-popup-content { margin: 16px 14px 12px; width: auto !important; }
 .leaflet-popup-tip { background: var(--panel); border: 1px solid var(--line); }
-.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+/* الكارت فوق أدوات الزوم (+ و -) عشان مايتغطاش على الموبايل */
+.leaflet-popup-pane { z-index: 1100; }
+.leaflet-container a.leaflet-popup-close-button {
+  width: 34px; height: 34px; top: 6px; right: 6px; left: auto;
+  display: grid; place-items: center; padding: 0; border-radius: 50%;
+  font-size: 22px; line-height: 1; font-weight: 700;
+  color: var(--text); background: rgba(255, 255, 255, .1);
+  border: 1px solid var(--line); text-decoration: none;
+}
+.leaflet-container a.leaflet-popup-close-button:hover { background: rgba(255, 255, 255, .22); color: #fff; }
 
 .map-card { width: 300px; max-width: calc(100vw - 96px); }
-.map-card-place { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--blue-2); letter-spacing: .2px; }
+.map-card-place { padding-right: 40px; margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--blue-2); letter-spacing: .2px; }
 .map-card-eps { display: flex; flex-direction: column; gap: 10px; max-height: 330px; overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 2px; }
 .map-ep {
   display: flex; align-items: flex-start; gap: 10px;
@@ -112,7 +121,11 @@
 }
 a.map-ep-btn:hover { filter: brightness(1.09); }
 .map-ep-btn svg { width: 12px; height: 12px; fill: currentColor; margin-inline-end: 5px; flex: 0 0 auto; }
-.map-ep-btn.off { background: var(--panel); color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; opacity: .85; }
+.map-ep-btn.off {
+  background: rgba(255, 255, 255, .04); color: #8b98b1;
+  border: 1px dashed rgba(255, 255, 255, .22); cursor: not-allowed;
+}
+.map-ep-btn.off svg { width: 14px; height: 14px; opacity: .95; }
 
 /* ---------- قائمة الحكايات اللي بره الخريطة ---------- */
 .map-list-section { margin-top: 42px; }
@@ -170,5 +183,6 @@ a.map-ep-btn:hover { filter: brightness(1.09); }
 .map-tour-btn.on .tour-ico-play { display: none; }
 .map-tour-btn.on .tour-ico-stop { display: block; }
 @media (max-width: 520px) {
-  .map-tour-btn { height: 36px; padding: 0 12px; font-size: 12px; top: 10px; right: 10px; }
+  /* على الموبايل زرار الرحلة بينزل تحت-شمال عشان ما يغطيش زرار إغلاق الكارت */
+  .map-tour-btn { height: 36px; padding: 0 12px; font-size: 12px; top: auto; bottom: 10px; left: 10px; right: auto; }
 }

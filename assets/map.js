@@ -97,15 +97,18 @@
   }
 
   function initMap() {
+    var small = window.innerWidth < 680;
     map = L.map("map", {
       minZoom: 4.5,
       maxZoom: 16,
       zoomSnap: 0.5,
-      zoomControl: true,
+      /* على الموبايل أزرار الزوم تحت-يمين عشان كارت الحلقة بيطلع فوق-شمال */
+      zoomControl: !small,
       scrollWheelZoom: false
     });
+    if (small) L.control.zoom({ position: "bottomright" }).addTo(map);
     tiles = L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIB }).addTo(map);
-    if (window.innerWidth < 680) {
+    if (small) {
       map.setView([26.85, 30.5], 5.5);
     } else {
       map.fitBounds([[21.9, 24.6], [31.75, 36.2]], { padding: [18, 18] });
