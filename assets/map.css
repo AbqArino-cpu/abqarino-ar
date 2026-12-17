@@ -90,6 +90,8 @@
 .leaflet-container a.leaflet-popup-close-button:hover { background: rgba(255, 255, 255, .22); color: #fff; }
 
 .map-card { width: 300px; max-width: calc(100vw - 96px); }
+.map-card-scroll { max-height: 62vh; overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 2px; }
+.map-card-group + .map-card-group { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .map-card-place { padding-right: 40px; margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--blue-2); letter-spacing: .2px; }
 .map-card-eps { display: flex; flex-direction: column; gap: 10px; max-height: 330px; overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 2px; }
 .map-ep {
@@ -145,11 +147,12 @@ a.map-ep-btn:hover { filter: brightness(1.09); }
   .map-hero h1 { font-size: 30px; }
   .map-hero .lead { font-size: 14px; line-height: 1.7; margin-top: 8px; }
   .map-stats { font-size: 13px; gap: 6px 14px; }
-  .map-canvas { height: 58vh; min-height: 380px; }
+  .map-canvas { height: 64vh; min-height: 420px; }
   .map-list { grid-template-columns: 1fr; }
   .map-ep-thumb { flex: 0 0 92px; width: 92px; height: 52px; }
   .map-card { width: 290px; }
-  .map-card-eps { max-height: 46vh; }
+  .map-card-eps { max-height: 40vh; }
+  .map-card-scroll { max-height: 40vh; }
 }
 
 /* مجموعات النقط */
@@ -161,6 +164,11 @@ a.map-ep-btn:hover { filter: brightness(1.09); }
   color: #fff; font-weight: 800; font-family: Cairo, sans-serif; font-size: 13px;
   border: 2px solid rgba(255, 255, 255, .85);
   box-shadow: 0 0 0 5px rgba(30, 143, 255, .18), 0 6px 16px rgba(0, 0, 0, .35);
+}
+.map-cluster.live {
+  background: radial-gradient(circle at 30% 30%, #ffcf7d, #ff8a1a 58%, #8a3a06);
+  box-shadow: 0 0 0 5px rgba(255, 138, 26, .24), 0 6px 16px rgba(0, 0, 0, .45);
+  animation: pinPulse 2.8s ease-in-out infinite;
 }
 
 /* ---------- «خدني في رحلة» ---------- */

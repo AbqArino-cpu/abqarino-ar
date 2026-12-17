@@ -46,6 +46,7 @@
     if (b === "1-100") return "١ – ١٠٠";
     if (b === "101-200") return "١٠١ – ٢٠٠";
     if (b === "201-250") return "٢٠١ – ٢٥٠";
+    if (b === "published") return "حكايات نزلت";
     return "الكل";
   }
 
@@ -72,6 +73,7 @@
     var batchBox = document.getElementById("batchChips");
     var topicBox = document.getElementById("topicChips");
     var batches = ["all", "1-100", "101-200", "201-250"];
+    if (episodes.some(function (e) { return e.batch === "published"; })) batches.push("published");
     batchBox.innerHTML = batches.map(function (b) {
       return '<button type="button" class="chip' + (b === state.batch ? " on" : "") + '" data-batch="' + b + '">' + batchLabel(b) + "</button>";
     }).join("");
@@ -113,7 +115,23 @@
     } else {
       map.fitBounds([[21.9, 24.6], [31.75, 36.2]], { padding: [18, 18] });
     }
-    liveLayer = L.layerGroup().addTo(map);
+    /* دبابيس الحلقات اللي نزلت: بتفضل ظاهرة لوحدها، وبتتجمع في دايرة ذهبية
+       بس لو بقيت فوق بعضها في نفس المكان على الزوم الحالي */
+    liveLayer = (L.markerClusterGroup ? L.markerClusterGroup({
+      maxClusterRadius: 22,
+      disableClusteringAtZoom: 9,
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: false,
+      iconCreateFunction: function (cluster) {
+        var n = cluster.getChildCount();
+        return L.divIcon({
+          html: '<div class="map-cluster live"><span>' + fmtNum(n) + "</span></div>",
+          className: "map-cluster-wrap",
+          iconSize: L.point(n < 10 ? 36 : 42, n < 10 ? 36 : 42)
+        });
+      }
+    }) : L.layerGroup()).addTo(map);
     layer = (L.markerClusterGroup ? L.markerClusterGroup({
       maxClusterRadius: 38,
       spiderfyOnMaxZoom: true,
@@ -132,7 +150,8 @@
   }
 
   function epLabel(e) {
-    return e.n ? "الحلقة " + fmtNum(e.n) : "حكاية جديدة";
+    if (e.n) return "الحلقة " + fmtNum(e.n);
+    return isLive(e) ? "حكاية منشورة" : "حكاية جديدة";
   }
 
   /* صورة الحلقة: صورتها المحفوظة، وإلا صورة يوتيوب، وإلا صورة بديلة برقم الحلقة */
@@ -170,6 +189,31 @@
 
   /* كل مكان عليه حكاية نزلت بياخد دبوس لوحده (مش بيتلم في مجموعة) عشان يبان
      على الخريطة أول ما تفتح، والباقي بيتلم في مجموعات عادي */
+  /* كارت مجموعة: لما أكتر من مكان نزلت حكاياته يبقوا فوق بعض، الدوسة على
+     الدايرة الذهبية بتفتح كارت فيه كل حكايات الأماكن دي */
+  function clusterPopupHtml(places) {
+    places.sort(function (a, b) { return a.eps[0].n && b.eps[0].n ? a.eps[0].n - b.eps[0].n : 0; });
+    return '<div class="map-card"><div class="map-card-scroll">' + places.map(function (pl) {
+      return '<div class="map-card-group"><p class="map-card-place">' + esc(pl.name) + "</p>" +
+        '<div class="map-card-eps">' + pl.eps.map(epRow).join("") + "</div></div>";
+    }).join("") + "</div></div>";
+  }
+
+  function initLiveClusters() {
+    if (!liveLayer || !liveLayer.on) return;
+    liveLayer.on("clusterclick", function (event) {
+      var places = (event.layer.getAllChildMarkers ? event.layer.getAllChildMarkers() : [])
+        .map(function (m) { return m._place; })
+        .filter(function (pl) { return !!pl; });
+      if (!places.length) return;
+      if (tour.on) stopTour(null);
+      L.popup({ maxWidth: 340, minWidth: 250, autoPanPadding: [20, 20] })
+        .setLatLng(event.latlng)
+        .setContent(clusterPopupHtml(places))
+        .openOn(map);
+    });
+  }
+
   function drawMarkers(list) {
     if (!layer) return 0;
     layer.clearLayers();
@@ -198,6 +242,7 @@
         popupAnchor: [0, -14]
       });
       var marker = L.marker([pl.lat, pl.lng], { icon: icon, title: pl.name, riseOnHover: true, zIndexOffset: live ? 600 : 0 });
+      marker._place = pl;
       marker.bindPopup(popupHtml(pl), { maxWidth: 340, minWidth: 250, autoPanPadding: [20, 20] });
       marker.addTo(live ? liveLayer : layer);
       markerIndex[k] = marker;
@@ -208,7 +253,7 @@
 
   function drawList(list) {
     var box = document.getElementById("mapList");
-    var loose = list.filter(function (e) { return !e.p; }).sort(function (a, b) { return a.n - b.n; });
+    var loose = list.filter(function (e) { return !e.p; }).sort(function (a, b) { return (a.n || 9999) - (b.n || 9999); });
     if (!loose.length) {
       box.innerHTML = '<p class="map-empty">مفيش حكايات مطابقة للفلتر ده.</p>';
       return 0;
@@ -268,7 +313,7 @@
     });
     var stops = order.map(function (k) { return byPlace[k]; });
     stops.forEach(function (s) { s.eps.sort(function (a, b) { return a.n - b.n; }); });
-    stops.sort(function (a, b) { return a.eps[0].n - b.eps[0].n; });
+    stops.sort(function (a, b) { return (a.eps[0].n || 9999) - (b.eps[0].n || 9999); });
     var MAX = 30;
     if (stops.length > MAX) {
       var picked = [], step = (stops.length - 1) / (MAX - 1);
@@ -417,6 +462,7 @@
     if (sch && sch.ids) sch.ids.forEach(function (id) { scheduled[id] = 1; });
     buildChips();
     initMap();
+    initLiveClusters();
     initSearch();
     initTheme();
     render();
