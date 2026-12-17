@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="assets/map.css?v=8">
+<link rel="stylesheet" href="assets/map.css?v=9">
 <script>
   try {
     var q = new URLSearchParams(location.search).get("theme");
@@ -101,6 +101,11 @@
       <span id="tourBtnTxt">خدني في رحلة</span>
     </button>
   </div>
+  <p class="map-legend">
+    <span class="lg"><i class="dot gold"></i>دبوس ذهبي = حلقة نزلت</span>
+    <span class="lg"><i class="dot blue"></i>دبوس أزرق = لسه هتنزل</span>
+    <span class="lg"><i class="dot num">٣</i>الرقم = عدد الحكايات في نفس المكان</span>
+  </p>
   <p class="map-hint" id="mapHint"></p>
 
   <section class="map-list-section">
@@ -126,6 +131,6 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="assets/map.js?v=10" defer></script>
+<script src="assets/map.js?v=12" defer></script>
 </body>
 </html>

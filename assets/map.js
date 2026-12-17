@@ -182,9 +182,15 @@
       "</div></article>";
   }
 
+  /* أقصى طول لكارت الحلقة على قد طول الخريطة، عشان ما يتقطعش من تحت */
+  function cardMaxH(extra) {
+    var h = map && map.getSize ? map.getSize().y : 500;
+    return Math.max(150, h - (extra || 190));
+  }
+
   function popupHtml(place) {
     return '<div class="map-card"><p class="map-card-place">' + esc(place.name) + '</p>' +
-      '<div class="map-card-eps">' + place.eps.map(epRow).join("") + "</div></div>";
+      '<div class="map-card-eps" style="max-height:' + cardMaxH(190) + 'px">' + place.eps.map(epRow).join("") + "</div></div>";
   }
 
   /* كل مكان عليه حكاية نزلت بياخد دبوس لوحده (مش بيتلم في مجموعة) عشان يبان
@@ -193,10 +199,24 @@
      الدايرة الذهبية بتفتح كارت فيه كل حكايات الأماكن دي */
   function clusterPopupHtml(places) {
     places.sort(function (a, b) { return a.eps[0].n && b.eps[0].n ? a.eps[0].n - b.eps[0].n : 0; });
-    return '<div class="map-card"><div class="map-card-scroll">' + places.map(function (pl) {
+    return '<div class="map-card"><div class="map-card-scroll" style="max-height:' + cardMaxH(150) + 'px">' + places.map(function (pl) {
       return '<div class="map-card-group"><p class="map-card-place">' + esc(pl.name) + "</p>" +
         '<div class="map-card-eps">' + pl.eps.map(epRow).join("") + "</div></div>";
     }).join("") + "</div></div>";
+  }
+
+  /* كارت الحلقة لازم يفضل جوه الخريطة: بنحدد أقصى طول للسكرول على قد طول الخريطة */
+  function fitPopupCards() {
+    if (!map) return;
+    map.on("popupopen", function (event) {
+      var el = event.popup.getElement();
+      if (!el) return;
+      var h = map.getSize().y;
+      var scroll = el.querySelector(".map-card-scroll");
+      if (scroll) scroll.style.maxHeight = Math.max(170, h - 150) + "px";
+      var eps = el.querySelector(".map-card-eps");
+      if (eps && !scroll) eps.style.maxHeight = Math.max(150, h - 190) + "px";
+    });
   }
 
   function initLiveClusters() {
@@ -289,7 +309,7 @@
     } else if (!markerCount) {
       hint.textContent = "الحكايات اللي ظاهرة مالهاش مكان على الخريطة، لقيتها في القائمة تحت.";
     } else {
-      hint.textContent = "دوس على أي نقطة يفتح كارت الحلقة. الذهبي = حلقة نزلت، الأزرق = لسه هتنزل، والرقم = عدد الحكايات في نفس المكان.";
+      hint.textContent = "دوس على أي نقطة يفتح كارت الحلقة.";
     }
   }
 
@@ -462,6 +482,7 @@
     if (sch && sch.ids) sch.ids.forEach(function (id) { scheduled[id] = 1; });
     buildChips();
     initMap();
+    fitPopupCards();
     initLiveClusters();
     initSearch();
     initTheme();

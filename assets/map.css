@@ -45,7 +45,21 @@
 .map-canvas.leaflet-container { font-family: inherit; }
 [data-theme="dark"] .leaflet-tile-pane { filter: invert(1) grayscale(.85) brightness(.92) contrast(.95); }
 
-.map-hint { margin: 10px 2px 0; color: var(--muted); font-size: 13px; text-align: center; }
+.map-hint { margin: 8px 2px 0; color: var(--muted); font-size: 13px; text-align: center; }
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+  margin: 12px 2px 0; padding: 0; list-style: none;
+  color: var(--muted); font-size: 12.5px; font-weight: 700;
+}
+.map-legend .lg { display: inline-flex; align-items: center; gap: 7px; }
+.map-legend .dot {
+  width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center;
+  border: 2px solid rgba(255, 255, 255, .85); font-style: normal; font-size: 9px;
+  font-weight: 900; color: #fff; font-family: Cairo, sans-serif;
+}
+.map-legend .dot.gold { background: radial-gradient(circle at 30% 30%, #ffcf7d, #ff8a1a 58%, #8a3a06); }
+.map-legend .dot.blue { background: radial-gradient(circle at 30% 30%, #3aa0ff, #1e8fff 60%, #0b3f7a); }
+.map-legend .dot.num { background: radial-gradient(circle at 30% 30%, #2a7bd6, #15539c 60%, #0b3f7a); }
 
 /* دبابيس */
 .map-pin { background: none; border: 0; }
