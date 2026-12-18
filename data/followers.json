@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18T07:07:50+00:00",
-  "last_check": "2026-12-18T07:07:50+00:00",
+  "updated": "2026-12-18T07:12:52+00:00",
+  "last_check": "2026-12-18T07:12:52+00:00",
   "platforms": [
     {
       "id": "youtube",
@@ -11,7 +11,7 @@
       "auto": true,
       "followers": 59,
       "updated": "2026-12-18T07:07:50+00:00",
-      "stale": false
+      "stale": true
     },
     {
       "id": "tiktok",
@@ -21,7 +21,7 @@
       "label": "متابع",
       "auto": true,
       "followers": 0,
-      "updated": "2026-12-18T07:07:50+00:00",
+      "updated": "2026-12-18T07:12:52+00:00",
       "stale": false
     }
   ]
