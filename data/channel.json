@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T04:57:53+00:00",
+  "updated": "2026-12-19T05:02:56+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 59,
     "views": 22908,
-    "videoCount": 105,
+    "videoCount": 106,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "TYXl2a2c8Ls",
+      "title": "فنار الإسكندرية.. أول منارة في العالم | حكايات مصرية ٢١١ #Shorts",
+      "published": "2026-12-19T05:00:25+00:00",
+      "views": 0
+    },
     {
       "id": "08xkFZRV-fY",
       "title": "الطعمية مصرية ولا شامية | حكايات مصرية ١٠٩",
@@ -39,7 +45,7 @@
       "id": "7ra7FDBKwxo",
       "title": "بحيرة قارون.. بحر في نص الصحرا",
       "published": "2026-12-18T17:00:19+00:00",
-      "views": 4
+      "views": 5
     },
     {
       "id": "iXETIsJ3NkQ",
@@ -57,7 +63,7 @@
       "id": "JjpjwuBwmak",
       "title": "اللي بيبيع رمل الصحرا | حكايات مصرية",
       "published": "2026-12-18T06:32:50+00:00",
-      "views": 56
+      "views": 60
     },
     {
       "id": "wJXHX_tELsM",
