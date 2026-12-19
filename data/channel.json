@@ -1,21 +1,27 @@
 {
-  "updated": "2026-12-19T05:43:11+00:00",
+  "updated": "2026-12-19T07:13:38+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
     "url": "https://www.youtube.com/@abqarino_ar",
     "name": "Abqarino | عبقرينو",
     "subscribers": 59,
-    "views": 22908,
-    "videoCount": 106,
+    "views": 23271,
+    "videoCount": 107,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "GZSwZKFn1Co",
+      "title": "الطعمية مصرية ولا شامية | حكايات مصرية ١٠٩ #Shorts",
+      "published": "2026-12-19T05:45:02+00:00",
+      "views": 0
+    },
+    {
       "id": "TYXl2a2c8Ls",
       "title": "فنار الإسكندرية.. أول منارة في العالم | حكايات مصرية ٢١١ #Shorts",
       "published": "2026-12-19T05:00:25+00:00",
-      "views": 0
+      "views": 1
     },
     {
       "id": "08xkFZRV-fY",
@@ -33,7 +39,7 @@
       "id": "9Zj-nUCgqaQ",
       "title": "ترعة الإسماعيلية.. القناة اللي خلّت مدن القناة تعيش | حكايات مصرية 205",
       "published": "2026-12-18T17:00:33+00:00",
-      "views": 4
+      "views": 5
     },
     {
       "id": "hzBBryey-fw",
@@ -63,7 +69,7 @@
       "id": "JjpjwuBwmak",
       "title": "اللي بيبيع رمل الصحرا | حكايات مصرية",
       "published": "2026-12-18T06:32:50+00:00",
-      "views": 57
+      "views": 60
     },
     {
       "id": "wJXHX_tELsM",
