@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T14:27:08+00:00",
+  "updated": "2026-12-19T14:32:11+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 59,
     "views": 23271,
-    "videoCount": 109,
+    "videoCount": 110,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "oC2mRKX36Gw",
+      "title": "البشاميل من القصور للبيوت | حكايات مصرية ١١٠ #Shorts",
+      "published": "2026-12-19T14:30:05+00:00",
+      "views": 0
+    },
     {
       "id": "yP1Jto6gY-U",
       "title": "البشاميل من القصور للبيوت | حكايات مصرية ١١٠",
@@ -27,7 +33,7 @@
       "id": "GZSwZKFn1Co",
       "title": "الطعمية مصرية ولا شامية | حكايات مصرية ١٠٩ #Shorts",
       "published": "2026-12-19T05:45:02+00:00",
-      "views": 48
+      "views": 49
     },
     {
       "id": "TYXl2a2c8Ls",
@@ -63,7 +69,7 @@
       "id": "7ra7FDBKwxo",
       "title": "بحيرة قارون.. بحر في نص الصحرا",
       "published": "2026-12-18T17:00:19+00:00",
-      "views": 7
+      "views": 6
     },
     {
       "id": "iXETIsJ3NkQ",
@@ -81,7 +87,7 @@
       "id": "JjpjwuBwmak",
       "title": "اللي بيبيع رمل الصحرا | حكايات مصرية",
       "published": "2026-12-18T06:32:50+00:00",
-      "views": 62
+      "views": 61
     },
     {
       "id": "wJXHX_tELsM",
@@ -93,7 +99,7 @@
       "id": "F0t1XpIiso4",
       "title": "ست بعتت سفن تجيب عطر | حكايات مصرية",
       "published": "2026-12-18T06:30:56+00:00",
-      "views": 19
+      "views": 18
     },
     {
       "id": "JbIvKKhxkBY",
