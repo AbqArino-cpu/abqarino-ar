@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T15:57:50+00:00",
+  "updated": "2026-12-19T16:02:53+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,15 +7,21 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 59,
     "views": 23459,
-    "videoCount": 108,
+    "videoCount": 109,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "0S7BsEQaw4s",
+      "title": "عايدة.. أوبرا عالمية اتكتبت مخصوص لمصر",
+      "published": "2026-12-19T16:00:10+00:00",
+      "views": 0
+    },
+    {
       "id": "oC2mRKX36Gw",
       "title": "البشاميل من القصور للبيوت | حكايات مصرية ١١٠ #Shorts",
       "published": "2026-12-19T14:30:05+00:00",
-      "views": 58
+      "views": 63
     },
     {
       "id": "jNxaCyk8hLM",
@@ -45,7 +51,7 @@
       "id": "OV43YkUfOyA",
       "title": "فنار الإسكندرية.. أول منارة في العالم | حكايات مصرية ٢١١",
       "published": "2026-12-19T04:00:12+00:00",
-      "views": 4
+      "views": 5
     },
     {
       "id": "9Zj-nUCgqaQ",
