@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T05:25:32+00:00",
+  "updated": "2026-12-21T05:30:34+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -12,10 +12,16 @@
   },
   "videos": [
     {
+      "id": "3TD4SogBYII",
+      "title": "وادي الحيتان.. حيتان في الصحرا بعيد عن البحر | حكايات مصرية 233",
+      "published": "2026-12-21T05:14:19+00:00",
+      "views": 1
+    },
+    {
       "id": "mEmcGC8eBNM",
       "title": "قناة السويس.. ١٦٤ كيلومتر حُفرت بالأيدي | حكايات مصرية ٢١٦",
       "published": "2026-12-21T04:10:39+00:00",
-      "views": 0
+      "views": 1
     },
     {
       "id": "PvdMqBKpGTs",
