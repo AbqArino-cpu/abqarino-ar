@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:42:23+00:00",
+  "updated": "2026-12-23T15:47:25+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 63,
     "views": 26340,
-    "videoCount": 153,
+    "videoCount": 154,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "h1JKqPAiX6Q",
+      "title": "الغربال: من المطبخ للسبوع | حكايات مصرية ١٩١",
+      "published": "2026-12-23T15:45:23+00:00",
+      "views": 0
+    },
     {
       "id": "V67DxlTBTjo",
       "title": "خيال الظل | حكايات مصرية ٢١٠ #Shorts",
