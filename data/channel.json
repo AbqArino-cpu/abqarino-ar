@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:38:29+00:00",
+  "updated": "2026-12-24T05:13:53+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "Abqarino | عبقرينو",
     "subscribers": 63,
     "views": 26409,
-    "videoCount": 154,
+    "videoCount": 155,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "wkrpnH9NcR4",
+      "title": "بيت بارد من غير كهربا | حكايات مصرية ٢١٣ #Shorts",
+      "published": "2026-12-24T05:00:24+00:00",
+      "views": 0
+    },
     {
       "id": "h1JKqPAiX6Q",
       "title": "الغربال: من المطبخ للسبوع | حكايات مصرية ١٩١",
@@ -39,7 +45,7 @@
       "id": "_PbKUny1D2M",
       "title": "أمير الشعراء على المسرح | حكايات مصرية ١١٨ #Shorts",
       "published": "2026-12-23T09:45:01+00:00",
-      "views": 14
+      "views": 15
     },
     {
       "id": "tI95n7PT4L8",
@@ -75,7 +81,7 @@
       "id": "d86QmGxafrg",
       "title": "وادي الحيتان.. حيتان عاشت في صحرا مصر | حكايات مصرية ٢١٤",
       "published": "2026-12-22T17:00:32+00:00",
-      "views": 15
+      "views": 14
     },
     {
       "id": "6UDcbih9oK4",
