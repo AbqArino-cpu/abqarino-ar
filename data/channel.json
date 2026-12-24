@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T09:39:57+00:00",
+  "updated": "2026-12-24T09:45:20+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -12,6 +12,12 @@
   },
   "videos": [
     {
+      "id": "8Mmy7hFV2_w",
+      "title": "فنار الإسكندرية.. أول منارة في العالم",
+      "published": "2026-12-24T09:45:00+00:00",
+      "views": 0
+    },
+    {
       "id": "EYvlleiL_1c",
       "title": "بنت دخلت البكالوريا | حكايات مصرية ٣٥",
       "published": "2026-12-24T08:00:30+00:00",
@@ -21,7 +27,7 @@
       "id": "wkrpnH9NcR4",
       "title": "بيت بارد من غير كهربا | حكايات مصرية ٢١٣ #Shorts",
       "published": "2026-12-24T05:00:24+00:00",
-      "views": 5
+      "views": 6
     },
     {
       "id": "h1JKqPAiX6Q",
