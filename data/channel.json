@@ -1,16 +1,22 @@
 {
-  "updated": "2026-12-24T05:28:59+00:00",
+  "updated": "2026-12-24T08:04:17+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
     "url": "https://www.youtube.com/@abqarino_ar",
     "name": "Abqarino | عبقرينو",
     "subscribers": 63,
-    "views": 26409,
-    "videoCount": 155,
+    "views": 26530,
+    "videoCount": 156,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "EYvlleiL_1c",
+      "title": "بنت دخلت البكالوريا | حكايات مصرية ٣٥",
+      "published": "2026-12-24T08:00:30+00:00",
+      "views": 0
+    },
     {
       "id": "wkrpnH9NcR4",
       "title": "بيت بارد من غير كهربا | حكايات مصرية ٢١٣ #Shorts",
@@ -81,7 +87,7 @@
       "id": "d86QmGxafrg",
       "title": "وادي الحيتان.. حيتان عاشت في صحرا مصر | حكايات مصرية ٢١٤",
       "published": "2026-12-22T17:00:32+00:00",
-      "views": 14
+      "views": 15
     },
     {
       "id": "6UDcbih9oK4",
