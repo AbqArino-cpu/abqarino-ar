@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T13:32:10+00:00",
+  "updated": "2026-12-24T13:37:13+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "i6W5o6pSLVc",
+      "title": "بيت بارد من غير كهربا | حكايات مصرية ٢١٣",
+      "published": "2026-12-24T13:30:03+00:00",
+      "views": 0
+    },
     {
       "id": "8Mmy7hFV2_w",
       "title": "فنار الإسكندرية.. أول منارة في العالم",
@@ -27,7 +33,7 @@
       "id": "wkrpnH9NcR4",
       "title": "بيت بارد من غير كهربا | حكايات مصرية ٢١٣ #Shorts",
       "published": "2026-12-24T05:00:24+00:00",
-      "views": 7
+      "views": 6
     },
     {
       "id": "h1JKqPAiX6Q",
@@ -57,7 +63,7 @@
       "id": "_PbKUny1D2M",
       "title": "أمير الشعراء على المسرح | حكايات مصرية ١١٨ #Shorts",
       "published": "2026-12-23T09:45:01+00:00",
-      "views": 18
+      "views": 15
     },
     {
       "id": "tI95n7PT4L8",
