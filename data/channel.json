@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T14:58:10+00:00",
+  "updated": "2026-12-25T15:03:13+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,27 +7,33 @@
     "name": "عبقرينو | حكايات مصرية وتقنية",
     "subscribers": 63,
     "views": 26885,
-    "videoCount": 161,
+    "videoCount": 162,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "eza9jI_JT-4",
+      "title": "مسجد المؤيد شيخ: جامع بناه سلطان كان مسجون في نفس المكان، وفيه باب نحاسي منقول من مدرسة السلطان حسن.",
+      "published": "2026-12-25T15:00:21+00:00",
+      "views": 0
+    },
+    {
       "id": "3Bqp4ISlc_8",
       "title": "الحنة قبل الفرح | حكايات مصرية ١٩٤ #Shorts",
       "published": "2026-12-25T06:30:26+00:00",
-      "views": 10
+      "views": 11
     },
     {
       "id": "akssA4isvCU",
       "title": "سيد القمر.. المصري اللي اختار مكان نزول أبولو ١١ على القمر | حكايات مصرية ١",
       "published": "2026-12-25T03:07:26+00:00",
-      "views": 6
+      "views": 4
     },
     {
       "id": "a0qmevgNKjU",
       "title": "محمد منير.. الكينج اللي خلّى النوبة تكلّم مصر | حكايات مصرية ٢٦١",
       "published": "2026-12-24T17:50:16+00:00",
-      "views": 24
+      "views": 21
     },
     {
       "id": "N5QeSseteKk",
@@ -39,13 +45,13 @@
       "id": "LXyY9yOYR_c",
       "title": "القطن المصري في العالم كله | حكايات مصرية ١٧١ #Shorts",
       "published": "2026-12-24T15:00:37+00:00",
-      "views": 10
+      "views": 9
     },
     {
       "id": "vQtKOOa9E5c",
       "title": "شاعر النيل وحال البلد | حكايات مصرية ١١٩ #Shorts",
       "published": "2026-12-24T14:15:38+00:00",
-      "views": 83
+      "views": 81
     },
     {
       "id": "i6W5o6pSLVc",
