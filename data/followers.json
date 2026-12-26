@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-26T09:49:40+00:00",
-  "last_check": "2026-12-26T09:49:40+00:00",
+  "updated": "2026-12-26T09:54:42+00:00",
+  "last_check": "2026-12-26T09:54:42+00:00",
   "platforms": [
     {
       "id": "youtube",
@@ -9,8 +9,8 @@
       "url": "https://www.youtube.com/@abqarino_ar",
       "label": "مشترك",
       "auto": true,
-      "followers": 66,
-      "updated": "2026-12-26T09:49:40+00:00",
+      "followers": 67,
+      "updated": "2026-12-26T09:54:42+00:00",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "label": "متابع",
       "auto": true,
       "followers": 0,
-      "updated": "2026-12-26T09:49:40+00:00",
+      "updated": "2026-12-26T09:54:42+00:00",
       "stale": false
     }
   ]
