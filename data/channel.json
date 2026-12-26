@@ -1,16 +1,22 @@
 {
-  "updated": "2026-12-26T04:05:04+00:00",
+  "updated": "2026-12-26T05:10:17+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
     "url": "https://www.youtube.com/@abqarino_ar",
     "name": "عبقرينو | حكايات مصرية وتقنية",
-    "subscribers": 64,
-    "views": 26885,
-    "videoCount": 164,
+    "subscribers": 65,
+    "views": 27374,
+    "videoCount": 165,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "6zbAm1Q-Izk",
+      "title": "مين علّم المصريين البحر من التليفزيون؟ | حكايات مصرية ٢",
+      "published": "2026-12-26T05:05:22+00:00",
+      "views": 0
+    },
     {
       "id": "rFeWjjJT0Ho",
       "title": "العندليب فضل يغني وهو تعبان | حكايات مصرية ٧٩ #Shorts",
