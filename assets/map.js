@@ -17,6 +17,7 @@
   var state = { batch: "all", topic: "all", q: "" };
   var episodes = [];
   var scheduled = {};   // أكواد فيديوهات مجدولة على يوتيوب (لسه مش منشورة)
+  var shorts = {};      // أكواد شورتات على القناة: مش بتتحسب حكايات لوحدها، بتفضل جوه كارت الحلقة
   var map = null;
   var tiles = null;
   var layer = null;
@@ -464,6 +465,9 @@
       ch.videos.forEach(function (v) {
         if (!v || !v.id || !v.title) return;
         if (known[v.id]) return;
+        /* الشورت مش حكاية لوحده: بيفضل جوه كارت الحلقة الطويلة */
+        if (shorts[v.id]) return;
+        if (/#shorts/i.test(v.title)) return;
         if (String(v.title).indexOf("حكايات مصرية") === -1) return;
         episodes.push({ n: null, t: v.title, topic: "حكايات مصرية", batch: "new", y: v.id });
         known[v.id] = 1;
@@ -477,9 +481,10 @@
     });
   }
 
-  function boot(data, sch) {
+  function boot(data, sch, sh) {
     episodes = (data.episodes || []).slice();
     if (sch && sch.ids) sch.ids.forEach(function (id) { scheduled[id] = 1; });
+    if (sh && sh.ids) sh.ids.forEach(function (id) { shorts[id] = 1; });
     buildChips();
     initMap();
     fitPopupCards();
@@ -500,6 +505,8 @@
   Promise.all([
     fetch(DATA_URL, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch("data/scheduled.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch("data/shorts.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-  ]).then(function (res) { boot(res[0], res[1]); }).catch(fail);
+  ]).then(function (res) { boot(res[0], res[1], res[2]); }).catch(fail);
 })();

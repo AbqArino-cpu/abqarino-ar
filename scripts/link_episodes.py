@@ -76,6 +76,45 @@ NUMBER_PATTERNS = [
 
 SHORT_MARKERS = ("#shorts", "#short", "شورت", " shorts")
 
+SHORTS_URL = "https://www.youtube.com/shorts/{}"
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """مش بنمشي على التحويل: الفيديو الطويل بيحوّل من /shorts/ID لـ /watch?v=ID."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_short_url_cache = {}
+
+
+def is_short_url(video_id):
+    """True لو يوتيوب بيعرض الفيديو كشورت، False لو طويل، None لو مش قادر أتأكد.
+
+    كتير من الشورتات عنوانها مفيهوش «#Shorts»، فالعنوان لوحده مش كفاية.
+    """
+    if video_id in _short_url_cache:
+        return _short_url_cache[video_id]
+    opener = urllib.request.build_opener(_NoRedirect)
+    request = urllib.request.Request(
+        SHORTS_URL.format(video_id),
+        headers={"User-Agent": OEMBED_UA},
+    )
+    result = None
+    try:
+        with opener.open(request, timeout=8) as response:
+            result = response.status == 200
+    except urllib.error.HTTPError as error:
+        if error.code in (301, 302, 303, 307, 308):
+            result = False
+        else:
+            result = None
+    except Exception:
+        result = None
+    _short_url_cache[video_id] = result
+    return result
+
 
 def load_json(path, default=None):
     try:
@@ -131,7 +170,7 @@ def collect_candidates(videos):
 
 
 def pick_video(candidates):
-    """(كود الفيديو أو None, سبب)."""
+    """(كود الفيديو أو None, سبب). الخريطة بتربط الفيديو الطويل بس، مش الشورت."""
     ids = {}
     for video_id, title in candidates:
         ids.setdefault(video_id, title)
@@ -139,12 +178,19 @@ def pick_video(candidates):
         return None, "مفيش مرشح"
     long_form = [(vid, title) for vid, title in ids.items() if not is_short(title)]
     if len(long_form) == 1:
-        return long_form[0][0], "عنوان فيه رقم الحلقة"
+        video_id = long_form[0][0]
+        state = is_short_url(video_id)
+        if state is True:
+            return None, "شورت من غير علامة في العنوان"
+        if state is None:
+            return None, "مش قادر أتأكد إنه لونج"
+        return video_id, "عنوان فيه رقم الحلقة"
     if len(long_form) > 1:
+        long_form = [item for item in long_form if is_short_url(item[0]) is False]
+        if len(long_form) == 1:
+            return long_form[0][0], "عنوان فيه رقم الحلقة (بعد استبعاد الشورت)"
         return None, "أكتر من فيديو طويل بنفس الرقم"
-    if len(ids) == 1:
-        return next(iter(ids)), "عنوان فيه رقم الحلقة (شورت)"
-    return None, "أكتر من شورت بنفس الرقم"
+    return None, "شورت بس ومفيش فيديو طويل"
 
 
 _public_cache = {}
@@ -247,6 +293,14 @@ def main():
     manual_links = manual.get("links") if isinstance(manual, dict) else None
     if not isinstance(manual_links, dict):
         manual_links = {}
+    # أرقام مقفولة يدوي: حلقة عنوانها في قايمة الخريطة مش هو عنوان حلقتها على القناة،
+    # أو اللونج بتاعها لسه مش منشور، فمينفعش تتربط بالرقم.
+    locked = set()
+    for value in (manual.get("locked") or []) if isinstance(manual, dict) else []:
+        try:
+            locked.add(int(str(value).translate(DIGIT_MAP)))
+        except (TypeError, ValueError):
+            print("رقم مقفول غير مفهوم، اتساب:", value)
     manual_clean = {}
     for key, value in manual_links.items():
         try:
@@ -268,6 +322,8 @@ def main():
     blocked = []
 
     for number in sorted(rows):
+        if number in locked:
+            continue
         episode = rows[number]
         current = str(episode.get("y") or "").strip()
         chosen = None
@@ -279,6 +335,8 @@ def main():
             if auto_id and auto_id != chosen:
                 print("ملاحظة: الحلقة", number, "مربوطة يدوي بكود مختلف عن اللي في عنوان الفيديو — اليدوي هو اللي اتطبّق")
         elif by_number.get(number):
+            if len(by_number[number]) == 1 and current == by_number[number][0][0]:
+                continue
             chosen, reason = pick_video(by_number[number])
             source = "تلقائي"
             if not chosen:
