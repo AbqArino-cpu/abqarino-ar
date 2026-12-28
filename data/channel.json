@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:15:20+00:00",
+  "updated": "2026-12-28T19:20:26+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "عبقرينو | حكايات مصرية وتقنية",
     "subscribers": 71,
     "views": 29362,
-    "videoCount": 176,
+    "videoCount": 177,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "y6KrLOKbJps",
+      "title": "صالح سليم: الأهلي فوق الجميع | حكايات كورة مصرية ٧٤٤ #Shorts",
+      "published": "2026-12-28T19:15:18+00:00",
+      "views": 0
+    },
     {
       "id": "_owZBevBKDw",
       "title": "السبحة: صنعة الحبة | حكايات مصرية ٨٨٠ #Shorts",
