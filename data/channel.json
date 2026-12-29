@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T16:57:50+00:00",
+  "updated": "2026-12-29T17:02:56+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,15 +7,21 @@
     "name": "عبقرينو | حكايات مصرية وتقنية",
     "subscribers": 71,
     "views": 29802,
-    "videoCount": 181,
+    "videoCount": 182,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "Vgx6EOdKSzw",
+      "title": "حسام وإبراهيم: حكاية اتنين | حكايات كورة مصرية ٧٤٥",
+      "published": "2026-12-29T17:00:31+00:00",
+      "views": 0
+    },
+    {
       "id": "ffF_zBSgxGs",
       "title": "أمينة رزق — ماما أمينة | حكايات مصرية ١٤٣ #Shorts",
       "published": "2026-12-29T15:00:05+00:00",
-      "views": 19
+      "views": 20
     },
     {
       "id": "KZvXSaWGlAc",
@@ -69,7 +75,7 @@
       "id": "-kIzE3EPs2U",
       "title": "ليه الإسكندر راح يسأل معبد في سيوة؟ | حكايات مصرية ١٣",
       "published": "2026-12-28T05:15:24+00:00",
-      "views": 0
+      "views": 1
     },
     {
       "id": "qB8IiOtjxZ4",
