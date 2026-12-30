@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:49:46+00:00",
+  "updated": "2026-12-30T09:54:51+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "5YpHYvp4C7Q",
+      "title": "حكاية عبد الحليم حافظ | حكايات مصرية ١٢٧ #Shorts",
+      "published": "2026-12-30T09:45:12+00:00",
+      "views": 0
+    },
     {
       "id": "4maLX0nD9U4",
       "title": "خبيئة الدير البحري: عيلة باعت ملوك مصر بالقطعة | حكايات مصرية",
@@ -51,7 +57,7 @@
       "id": "KZvXSaWGlAc",
       "title": "حورس.. عين الملك | حكايات مصرية ٨٨١",
       "published": "2026-12-29T09:00:06+00:00",
-      "views": 1
+      "views": 2
     },
     {
       "id": "aFwfvqaWS24",
