@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T11:11:03+00:00",
+  "updated": "2026-12-30T11:16:07+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,21 +7,15 @@
     "name": "عبقرينو | حكايات مصرية",
     "subscribers": 71,
     "views": 30166,
-    "videoCount": 187,
+    "videoCount": 188,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
-      "id": "WaEyAiVScPY",
-      "title": "الجير والجِبس: حجر ونار وإيد أسطى | حكايات مصرية ٨٨٤ #Shorts",
-      "published": "2026-12-30T11:10:25+00:00",
-      "views": 0
-    },
-    {
       "id": "5YpHYvp4C7Q",
       "title": "حكاية عبد الحليم حافظ | حكايات مصرية ١٢٧ #Shorts",
       "published": "2026-12-30T09:45:12+00:00",
-      "views": 25
+      "views": 20
     },
     {
       "id": "4maLX0nD9U4",
@@ -106,6 +100,12 @@
       "title": "السبحة: حبة حجر عدت على إيد أسطى | حكايات مصرية ٨٨٠",
       "published": "2026-12-28T08:00:08+00:00",
       "views": 2
+    },
+    {
+      "id": "WaEyAiVScPY",
+      "title": "الجير والجِبس: حجر ونار وإيد أسطى | حكايات مصرية ٨٨٤ #Shorts",
+      "published": "2026-12-30T11:10:25+00:00",
+      "views": 0
     },
     {
       "id": "-kIzE3EPs2U",
