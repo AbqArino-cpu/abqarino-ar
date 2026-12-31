@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T11:08:28+00:00",
+  "updated": "2026-12-31T11:13:32+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,10 +7,16 @@
     "name": "عبقرينو | حكايات مصرية",
     "subscribers": 72,
     "views": 30977,
-    "videoCount": 192,
+    "videoCount": 193,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "ASH5-TtxagY",
+      "title": "صحرا شكلها جليد | حكايات مصرية ١٩ #Shorts",
+      "published": "2026-12-31T11:10:06+00:00",
+      "views": 0
+    },
     {
       "id": "sobDFVOjuwE",
       "title": "فين صحرا في مصر شكلها جليد؟ | حكايات مصرية ١٩",
