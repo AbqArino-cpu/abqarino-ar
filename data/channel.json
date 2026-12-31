@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T12:24:36+00:00",
+  "updated": "2026-12-31T12:29:41+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -7,15 +7,21 @@
     "name": "عبقرينو | حكايات مصرية",
     "subscribers": 72,
     "views": 30977,
-    "videoCount": 193,
+    "videoCount": 194,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
     {
+      "id": "bzc39HORRVY",
+      "title": "دار الكتب خزانة مصر — من الكتبخانة الخديوية للوثائق القومية | حكايات مصرية ١٣١ #Shorts",
+      "published": "2026-12-31T12:25:09+00:00",
+      "views": 0
+    },
+    {
       "id": "ASH5-TtxagY",
       "title": "صحرا شكلها جليد | حكايات مصرية ١٩ #Shorts",
       "published": "2026-12-31T11:10:06+00:00",
-      "views": 0
+      "views": 2
     },
     {
       "id": "sobDFVOjuwE",
@@ -27,7 +33,7 @@
       "id": "8Q3GBEzysSY",
       "title": "عيلة باعت ملوك مصر بالقطعة: خبيئة الدير البحري",
       "published": "2026-12-30T16:20:15+00:00",
-      "views": 79
+      "views": 78
     },
     {
       "id": "igieSukxOOk",
@@ -51,7 +57,7 @@
       "id": "5YpHYvp4C7Q",
       "title": "حكاية عبد الحليم حافظ | حكايات مصرية ١٢٧ #Shorts",
       "published": "2026-12-30T09:45:12+00:00",
-      "views": 292
+      "views": 282
     },
     {
       "id": "4maLX0nD9U4",
