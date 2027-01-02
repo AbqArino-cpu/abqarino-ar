@@ -1,22 +1,16 @@
 {
-  "updated": "2027-01-02T04:24:06+00:00",
+  "updated": "2027-01-02T04:39:20+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
     "url": "https://www.youtube.com/@abqarino_ar",
     "name": "عبقرينو | حكايات مصرية",
     "subscribers": 74,
-    "views": 31744,
-    "videoCount": 201,
+    "views": 32157,
+    "videoCount": 199,
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
-    {
-      "id": "sKqX1r9LoA8",
-      "title": "إيه أقدم جامع في مصر لسه بحالته؟ | حكايات مصرية ٢٤٩",
-      "published": "2027-01-01T14:20:38+00:00",
-      "views": 0
-    },
     {
       "id": "k2HDnlhz5P4",
       "title": "وادي المومياوات الذهبية.. مقبرة ناس عاديين وشوشهم دهب",
@@ -105,7 +99,13 @@
       "id": "4maLX0nD9U4",
       "title": "خبيئة الدير البحري: عيلة باعت ملوك مصر بالقطعة | حكايات مصرية",
       "published": "2026-12-30T07:20:21+00:00",
-      "views": 15
+      "views": 16
+    },
+    {
+      "id": "sKqX1r9LoA8",
+      "title": "إيه أقدم جامع في مصر لسه بحالته؟ | حكايات مصرية ٢٤٩",
+      "published": "2027-01-01T14:20:38+00:00",
+      "views": 0
     },
     {
       "id": "6LwUttitPL0",
