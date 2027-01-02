@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T09:55:02+00:00",
+  "updated": "2027-01-02T10:00:09+00:00",
   "channel": {
     "id": "UCFeJPAQVJoe0-pqlqoxtgzw",
     "handle": "@abqarino_ar",
@@ -11,6 +11,12 @@
     "joined": "Joined Dec 8, 2026"
   },
   "videos": [
+    {
+      "id": "Zm1CI8DzN1Q",
+      "title": "سكة حديد مصر.. أول سكة في أفريقيا وقبل قناة السويس",
+      "published": "2027-01-02T09:45:20+00:00",
+      "views": 0
+    },
     {
       "id": "WfOBNBA1ZgI",
       "title": "إيه حكاية أول ترام في القاهرة؟ | حكايات مصرية ٢٢",
@@ -39,7 +45,7 @@
       "id": "M1I2nXnMNWU",
       "title": "مين غنى «رمضان جانا» أول مرة؟ | حكايات مصرية ١٣١",
       "published": "2026-12-31T15:35:27+00:00",
-      "views": 52
+      "views": 56
     },
     {
       "id": "Qg7UKbjMurA",
@@ -69,7 +75,7 @@
       "id": "sobDFVOjuwE",
       "title": "فين صحرا في مصر شكلها جليد؟ | حكايات مصرية ١٩",
       "published": "2026-12-31T06:10:09+00:00",
-      "views": 0
+      "views": 1
     },
     {
       "id": "8Q3GBEzysSY",
